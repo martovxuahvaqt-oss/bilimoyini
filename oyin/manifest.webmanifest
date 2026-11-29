@@ -1,0 +1,30 @@
+{
+  "name": "Bilim O‘yini — bolalar uchun",
+  "short_name": "Bilim O‘yini",
+  "lang": "uz",
+  "description": "3–7 yoshli bolalar uchun o‘zbek tilidagi taʼlimiy o‘yinlar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#a8e2ff",
+  "theme_color": "#a8e2ff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

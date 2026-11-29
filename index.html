@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilim O‘yini — 3–7 yoshli bolalar uchun o‘zbekcha o‘yin-dars</title>
+<meta name="description" content="Boyqush Bilimdon bilan o‘zbek tilida matematika, alifbo, shakllar, ranglar, ertaklar, shaxmat va tillar. Reklamasiz, obunasiz. Matematika bepul, to‘liq to‘plam — 100 000 so‘m, bir marta.">
+<meta name="theme-color" content="#5a3be0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bilim O‘yini — 3–7 yoshli bolalar uchun">
+<meta property="og:description" content="O‘zbek tilida o‘ynab o‘rganish. Matematika bepul. Reklamasiz, obunasiz.">
+<meta property="og:image" content="img/poster.jpg">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- META PIXEL / boshqa reklama kodi bo‘lsa, shu yerga qo‘ying -->
+<style>
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700-0.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-800-1.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-900-2.woff2) format('woff2')}
+:root{--p:#5a3be0;--p2:#4b2fd0;--p3:#9a7dff;--y:#ffd23f;--yd:#e2a800;--ink:#26204d;--mut:#5d5886;--bg:#f6f3ff;--card:#fff;--g:#2fb86b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;color:var(--ink);background:var(--bg);line-height:1.5;font-size:18px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:900;line-height:1.1;letter-spacing:-.4px}
+h2{font-size:clamp(30px,5.4vw,46px);text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--mut);font-size:19px;max-width:640px;margin:0 auto 36px}
+section{padding:68px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;font:inherit;font-weight:900;font-size:20px;padding:16px 28px;border-radius:60px;border:0;text-decoration:none;cursor:pointer;transition:transform .12s;min-height:56px}
+.btn:active{transform:translateY(2px)}
+.btn.y{background:var(--y);color:#3a1fa8;box-shadow:0 6px 0 var(--yd)}
+.btn.w{background:#fff;color:var(--p);box-shadow:0 6px 0 rgba(30,10,110,.25)}
+.btn.p{background:var(--p);color:#fff;box-shadow:0 6px 0 #3a1fa8}
+.btn.g{background:#fff;color:var(--p);box-shadow:inset 0 0 0 3px var(--p)}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(75,47,208,.96);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;text-decoration:none}
+.logo img{width:38px;height:38px;border-radius:11px}
+.top .btn{font-size:16px;padding:10px 20px;min-height:44px;box-shadow:0 4px 0 var(--yd)}
+/* hero */
+.hero{background:linear-gradient(165deg,#4b2fd0 0%,#6b4df0 55%,#9a7dff 100%);color:#fff;padding:44px 0 70px;overflow:hidden;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero:before{width:420px;height:420px;left:-140px;bottom:-120px}.hero:after{width:300px;height:300px;right:-90px;top:60px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:1}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:30px;padding:6px 16px;font-size:16px;font-weight:800;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,7vw,64px);text-shadow:0 5px 0 rgba(28,8,110,.3)}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{font-size:clamp(18px,2.4vw,22px);margin:18px 0 26px;opacity:.96;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:16px;font-weight:800;opacity:.95}
+.ticks span:before{content:"✓ ";color:var(--y)}
+.phone{width:min(300px,78vw);margin:0 auto;aspect-ratio:9/16;border-radius:30px;box-shadow:0 30px 60px rgba(18,4,90,.5);position:relative}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#5a3be0}
+.snd{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--y);color:#3a1fa8;border:0;font:inherit;font-weight:900;font-size:16px;padding:10px 20px;border-radius:30px;box-shadow:0 4px 0 var(--yd);cursor:pointer;white-space:nowrap}
+/* gallery */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 28px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.gal figure{flex:0 0 auto;width:min(230px,62vw);scroll-snap-align:center}
+.gal img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;box-shadow:0 14px 30px rgba(60,30,160,.25);background:#a8e2ff}
+.gal figcaption{text-align:center;margin-top:12px;font-size:16px;font-weight:800;color:var(--mut)}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border-radius:26px;padding:26px 24px;box-shadow:0 10px 28px rgba(60,30,160,.09)}
+.card .ic{font-size:40px;line-height:1;margin-bottom:12px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:17px;font-weight:700}
+/* parents */
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.split img{width:min(260px,70vw);margin:0 auto;border-radius:30px;box-shadow:0 20px 44px rgba(60,30,160,.28)}
+.list{list-style:none;display:grid;gap:14px;margin-top:20px}
+.list li{display:flex;gap:14px;align-items:flex-start;font-size:19px}
+.list li b{flex:0 0 34px;height:34px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:17px;margin-top:2px}
+.left h2{text-align:left}
+.cd{color:var(--p);font-weight:900;white-space:nowrap}
+/* download */
+.dl{background:#fff}
+.plats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.plat{background:var(--bg);border-radius:28px;padding:26px 24px;border:3px solid transparent}
+.plat.rec{border-color:var(--p);background:#fff;box-shadow:0 14px 34px rgba(90,59,224,.22)}
+.plat .tag{display:none;background:var(--p);color:#fff;font-size:14px;font-weight:900;border-radius:20px;padding:4px 12px;margin-bottom:10px}
+.plat.rec .tag{display:inline-block}
+.plat h3{font-size:26px;margin-bottom:4px}
+.plat .sub{color:var(--mut);font-size:16px;margin-bottom:16px}
+.plat .btn{width:100%}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:900;color:var(--p);font-size:17px;padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ "}
+details[open] summary:before{content:"▾ "}
+ol.steps{margin:10px 0 0 22px;display:grid;gap:8px;font-size:17px;color:#3c3668}
+ol.steps li::marker{font-weight:900;color:var(--p)}
+.note{font-size:15px;color:var(--mut);margin-top:10px;font-weight:700}
+/* price */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.pc{border-radius:30px;padding:30px 28px;background:#fff;box-shadow:0 10px 28px rgba(60,30,160,.09)}
+.pc h3{font-size:28px}
+.pc .am{font-size:46px;font-weight:900;margin:8px 0 4px;letter-spacing:-1px}
+.pc .am small{font-size:18px;font-weight:800;color:var(--mut);letter-spacing:0}
+.pc ul{list-style:none;display:grid;gap:10px;margin:18px 0 24px;font-size:18px}
+.pc li:before{content:"✓";color:var(--g);font-weight:900;margin-right:10px}
+.pc.pro{background:linear-gradient(165deg,#4b2fd0,#7a5cff);color:#fff;box-shadow:0 18px 44px rgba(90,59,224,.45);position:relative}
+.pc.pro li:before{color:var(--y)}
+.pc.pro .am small{color:#e2d9ff}
+.pc.pro .btn{width:100%}
+.pc .btn{width:100%}
+.badge{position:absolute;top:-14px;right:22px;background:var(--y);color:#3a1fa8;font-weight:900;font-size:15px;border-radius:20px;padding:5px 14px;box-shadow:0 4px 0 var(--yd)}
+.how{display:grid;grid-template-columns:1fr .7fr;gap:40px;align-items:center;margin-top:54px;background:#fff;border-radius:34px;padding:38px 34px;box-shadow:0 10px 28px rgba(60,30,160,.09)}
+.how h3{font-size:30px;margin-bottom:6px}
+.how img{width:min(250px,64vw);margin:0 auto;border-radius:28px;box-shadow:0 18px 40px rgba(60,30,160,.25)}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:#fff;border-radius:20px;padding:6px 22px;margin:0 0 12px;box-shadow:0 6px 18px rgba(60,30,160,.07)}
+.faq summary{font-size:19px;padding:14px 0}
+.faq details p{color:var(--mut);padding:0 0 16px;font-size:17px}
+/* final */
+.final{background:linear-gradient(165deg,#4b2fd0,#7a5cff);color:#fff;text-align:center;padding:64px 0}
+.final h2{color:#fff;margin-bottom:10px}
+.final p{opacity:.95;margin-bottom:26px;font-size:20px}
+footer{background:#1b1838;color:#cfc8f5;padding:34px 0;font-size:16px;text-align:center}
+footer a{color:#fff;margin:0 10px}
+@media(max-width:860px){
+ .hero .wrap,.split,.how{grid-template-columns:1fr}
+ .hero{padding:30px 0 64px}
+ .hero .phone{order:2;margin-top:18px}
+ .grid{grid-template-columns:1fr 1fr}
+ .plats,.price{grid-template-columns:1fr}
+ .left h2{text-align:center}
+ .split .left{order:2}
+ section{padding:52px 0}
+}
+@media(max-width:520px){
+ body{font-size:17px}
+ .grid{grid-template-columns:1fr}
+ .btn{width:100%}
+ .top .btn{width:auto}
+ .how{padding:28px 20px}
+ .hero h1{font-size:38px}
+}
+#iab{display:none;position:sticky;top:0;z-index:100;background:#fff3c4;color:#26204d;border-bottom:3px solid var(--yd);padding:12px 16px;font-size:16px;font-weight:800;line-height:1.35;text-align:center}
+#iab b{color:var(--p)}
+#iab button{font:inherit;font-weight:900;font-size:15px;margin-top:8px;padding:9px 18px;border-radius:30px;border:0;background:var(--p);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="iab" role="note">Yuklab olish ishlashi uchun sahifani <b>telefon brauzerida</b> oching: o‘ng yuqoridagi <b>⋮</b> yoki <b>···</b> belgisini bosing va <b>«Brauzerda ochish»</b>ni tanlang.<br><button type="button" id="iab-copy">Havolani nusxalash</button></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/icon-192.png" alt="">Bilim O‘yini</a>
+  <a class="btn y" href="#yuklash">Yuklab olish</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="chip">3–7 yosh · o‘zbek tilida</span>
+    <h1>Farzandingiz telefonda <em>o‘ynab o‘rgansin</em></h1>
+    <p>Boyqush Bilimdon bilan matematika, alifbo, shakllar, ranglar, ertaklar, shaxmat va xorijiy tillar. Reklamasiz va obunasiz.</p>
+    <div class="cta">
+      <a class="btn y" href="#yuklash">Bepul sinab ko‘rish</a>
+      <a class="btn w" href="#narx">To‘liq to‘plam — 100 000 so‘m</a>
+    </div>
+    <div class="ticks"><span>Matematika bepul</span><span>Bir martalik to‘lov</span><span>Android · iPhone · Windows</span></div>
+  </div>
+  <div class="phone">
+    <video id="vid" src="video/reklama.mp4" poster="img/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="snd" id="snd" type="button">🔊 Ovoz bilan</button>
+  </div>
+</div></section>
+
+<section id="oyin"><div class="wrap">
+  <h2>O‘yin ichida nima bor?</h2>
+  <p class="lead">Barcha rasmlar ilovaning o‘zidan olingan.</p>
+  <div class="gal">
+    <figure><img src="img/s1-bosh.jpg" alt="Bosh ekran: boyqush salom beradi" loading="lazy"><figcaption>Boyqush salom beradi</figcaption></figure>
+    <figure><img src="img/s2-matematika.jpg" alt="Matematika: qo‘shish" loading="lazy"><figcaption>Matematika</figcaption></figure>
+    <figure><img src="img/s3-ranglar.jpg" alt="Ranglarni topish" loading="lazy"><figcaption>Ranglar</figcaption></figure>
+    <figure><img src="img/s4-shakllar.jpg" alt="Shakllarni topish" loading="lazy"><figcaption>Shakllar</figcaption></figure>
+    <figure><img src="img/s5-musiqa.jpg" alt="Rangli ksilofon" loading="lazy"><figcaption>Musiqa</figcaption></figure>
+    <figure><img src="img/s6-ertaklar.jpg" alt="Ertaklar olami" loading="lazy"><figcaption>Ertaklar olami</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <h2>Nega ota-onalar tanlaydi</h2>
+  <p class="lead">Bola qiziqib o‘ynaydi, siz esa xotirjam bo‘lasiz.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🦉</div><h3>Ovozli, o‘zbek tilida</h3><p>Boyqush savolni o‘zi aytadi va maqtaydi. Bola o‘qiy olmasa ham o‘ynay oladi.</p></div>
+    <div class="card"><div class="ic">🎯</div><h3>Yoshga mos</h3><p>3–4, 5–6 va 7 yosh uchun alohida tanlov. Bosqichlar osondan qiyinga boradi.</p></div>
+    <div class="card"><div class="ic">❤️</div><h3>Jonlar va bosqichlar</h3><p>Har bosqichda 3 ta yurakcha bor (3 yoshlarda 4 ta). Hammasi tugasa, bir bosqich orqaga qaytiladi: bola diqqat bilan o‘ynashga o‘rganadi.</p></div>
+    <div class="card"><div class="ic">🏆</div><h3>Yutuqlar va sertifikat</h3><p>Yulduzlar, stikerlar, oraliq va yakuniy imtihon, ism yozilgan sertifikatlar.</p></div>
+    <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Ota-onalar bo‘limi</h3><p>Statistika, haftalik hisobot, kunlik ekran vaqti chegarasi va sovg‘a maqsadi.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Xavfsiz</h3><p>Reklama ham, kuzatuv kodlari ham yo‘q. Bolaning yutuqlari faqat o‘z qurilmasida saqlanadi.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap split">
+  <img src="img/s7-ota-onalar.jpg" alt="Ota-onalar uchun bo‘lim: bola yutuqlari" loading="lazy">
+  <div class="left">
+    <h2>Bolangiz nimani o‘rganganini ko‘rasiz</h2>
+    <ul class="list">
+      <li><b>1</b><span>Ota-onalar bo‘limi bolaning o‘zi ochib ketmasligi uchun savol bilan himoyalangan.</span></li>
+      <li><b>2</b><span>Har bir o‘yin bo‘yicha necha marta o‘ynagani va to‘g‘ri javoblar foizi ko‘rinadi.</span></li>
+      <li><b>3</b><span>Kunlik ekran vaqtini 15, 30 yoki 45 daqiqa bilan cheklash mumkin.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="dl" id="yuklash"><div class="wrap">
+  <h2>Yuklab olish — bepul</h2>
+  <p class="lead">Qurilmangizni tanlang. O‘rnatish bir necha daqiqa oladi, qadamlar pastda.</p>
+  <div class="plats">
+
+    <div class="plat" id="p-android">
+      <span class="tag">Sizning qurilmangiz</span>
+      <h3>📱 Android telefon</h3>
+      <div class="sub">APK fayl · taxminan 30 MB</div>
+      <a class="btn y" id="dl-apk" href="BilimOyini.apk" download>Android uchun yuklab olish</a>
+      <details><summary>O‘rnatish qadamlari</summary>
+        <ol class="steps">
+          <li>«Yuklab olish» tugmasini bosing. Brauzer «fayl zararli bo‘lishi mumkin» desa, «Baribir saqlash» ni tanlang.</li>
+          <li>Yuklangan <b>BilimOyini.apk</b> faylini oching.</li>
+          <li>Telefon «Noma’lum manbalardan o‘rnatish»ga ruxsat so‘rasa, «Sozlamalar»ni bosib ruxsat bering (bir marta).</li>
+          <li>«O‘rnatish» ni bosing. Google Play Protect so‘rasa, «Baribir o‘rnatish» ni tanlang.</li>
+          <li>«Ochish» ni bosing. Tayyor!</li>
+        </ol>
+        <p class="note">Ilova hali Google Play’da yo‘q, shuning uchun u shu usulda o‘rnatiladi. Fayl bizning kalitimiz bilan imzolangan.</p>
+      </details>
+    </div>
+
+    <div class="plat" id="p-ios">
+      <span class="tag">Sizning qurilmangiz</span>
+      <h3>🍎 iPhone va iPad</h3>
+      <div class="sub">Brauzer orqali · o‘rnatish shart emas</div>
+      <a class="btn y" id="dl-pwa-ios" href="oyin/">Hozir ochish</a>
+      <details><summary>Bosh ekranga qo‘shish</summary>
+        <ol class="steps">
+          <li>Bu sahifani <b>Safari</b> brauzerida oching.</li>
+          <li>Pastdagi «Ulashish» tugmasini (strelkali kvadrat) bosing.</li>
+          <li>«Bosh ekranga qo‘shish» ni tanlang va «Qo‘shish» ni bosing.</li>
+          <li>Ekranda Bilim O‘yini belgisi paydo bo‘ladi. Undan ilova kabi ochiladi.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="plat" id="p-win">
+      <span class="tag">Sizning qurilmangiz</span>
+      <h3>💻 Kompyuter (Windows)</h3>
+      <div class="sub">ZIP arxiv · taxminan 170 MB</div>
+      <a class="btn y" id="dl-win" href="BilimOyini-Windows.zip" download>Windows uchun yuklab olish</a>
+      <details><summary>O‘rnatish qadamlari</summary>
+        <ol class="steps">
+          <li>Yuklangan <b>BilimOyini-Windows.zip</b> ustida o‘ng tugmani bosing va «Hammasini chiqarib olish» ni tanlang.</li>
+          <li>Chiqarilgan papkani oching va <b>BilimOyini</b> (.exe) faylini ikki marta bosing.</li>
+          <li>Windows «kompyuteringizni himoya qildi» desa, «Qo‘shimcha ma’lumot» → «Baribir ishga tushirish» ni bosing.</li>
+        </ol>
+        <p class="note">O‘rnatish talab qilinmaydi. Papkani istalgan joyga ko‘chirib, ish stolida belgi yaratish mumkin.</p>
+      </details>
+    </div>
+
+    <div class="plat" id="p-web">
+      <span class="tag">Sizning qurilmangiz</span>
+      <h3>🌐 Brauzerda</h3>
+      <div class="sub">Har qanday qurilmada · yuklab olish shart emas</div>
+      <a class="btn g" id="dl-pwa" href="oyin/">Brauzerda ochish</a>
+      <details><summary>Android’da bosh ekranga qo‘shish</summary>
+        <ol class="steps">
+          <li>Chrome’da «Brauzerda ochish» tugmasini bosing.</li>
+          <li>Yuqoridagi ⋮ menyuni oching va «Bosh ekranga qo‘shish» yoki «Ilovani o‘rnatish» ni tanlang.</li>
+        </ol>
+      </details>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="narx"><div class="wrap">
+  <h2>Narx</h2>
+  <p class="lead">Avval bepul sinab ko‘ring. Yoqsa, bir marta to‘lab, hammasini oching.</p>
+  <div class="price">
+    <div class="pc">
+      <h3>Bepul</h3>
+      <div class="am">0 <small>so‘m</small></div>
+      <ul>
+        <li>Matematika — to‘liq</li>
+        <li>Geometriya, ranglar, shakllar, sanoq, alifbo, hayvonlar, juftini top va musiqa</li>
+        <li>Premium bo‘limlarning dastlabki 2 bosqichi</li>
+        <li>3 ta ertak</li>
+        <li>Ota-onalar bo‘limi</li>
+      </ul>
+      <a class="btn g" href="#yuklash">Yuklab olish</a>
+    </div>
+    <div class="pc pro">
+      <span class="badge">Bir marta to‘lov</span>
+      <h3>Premium to‘plam</h3>
+      <div class="am">100 000 <small>so‘m</small></div>
+      <ul>
+        <li>8 ta qo‘shimcha o‘yin bo‘limi, barcha bosqichlari bilan</li>
+        <li>30 ta ertak ovoz va effektlar bilan</li>
+        <li>Shaxmat: kuchli kompyuter va onlayn xona ochish</li>
+        <li>Ism yozilgan yorliqlar va imtihon sertifikatlari</li>
+        <li>Reklamasiz, obunasiz</li>
+        <li>Bitta kod 3 ta qurilmada ishlaydi</li>
+      </ul>
+      <a class="btn y" id="buy1" href="https://t.me/BilimOyini_uz_bot">Telegram orqali sotib olish</a>
+    </div>
+  </div>
+
+  <div class="how">
+    <div>
+      <h3>Premium’ni qanday ochaman?</h3>
+      <ol class="list" style="margin-top:18px">
+        <li><b>1</b><span>Botga o‘ting: <a href="https://t.me/BilimOyini_uz_bot" id="buy2" style="color:var(--p)">@BilimOyini_uz_bot</a>. Ilovadagi «Telegram orqali sotib olish» tugmasi ham shu botga olib boradi.</span></li>
+        <li><b>2</b><span>«Click orqali to‘lash» ni bosib, 100 000 so‘m to‘lang. Summa tayyor turadi.</span></li>
+        <li><b>3</b><span>To‘lov chekini (skrinshot) botga yuboring.</span></li>
+        <li><b>4</b><span>To‘lov tasdiqlangach, bot sizga <strong class="cd">BILIM-XXXX-XXXX-XXXX</strong> ko‘rinishidagi kod yuboradi.</span></li>
+        <li><b>5</b><span>Ilovada Ota-onalar → Premium bo‘limiga kodni kiriting va «Ochish» ni bosing.</span></li>
+      </ol>
+    </div>
+    <img src="img/s8-premium.jpg" alt="Ilovadagi Premium bo‘limi" loading="lazy">
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Ko‘p so‘raladigan savollar</h2>
+  <p class="lead">Javob topolmasangiz, botga yozing.</p>
+  <div class="faq">
+    <details><summary>Ilova bepulmi?</summary><p>Yuklab olish va asosiy bo‘limlar bepul. Matematika to‘liq bepul. Qo‘shimcha bo‘limlar, 30 ta ertak, shaxmat va sertifikatlar Premium to‘plamda: 100 000 so‘m, bir marta.</p></details>
+    <details><summary>Oylik yoki yillik to‘lov bormi?</summary><p>Yo‘q. To‘lov bir marta. Obuna ham, reklama ham yo‘q.</p></details>
+    <details><summary>Kod nechta qurilmada ishlaydi?</summary><p>Bitta kod 3 tagacha qurilmada ishlaydi, masalan telefon, planshet va kompyuterda.</p></details>
+    <details><summary>Internet kerakmi?</summary><p>O‘yinlarning ko‘pchiligi internetsiz ishlaydi. Onlayn shaxmat va reytingga qo‘shilish uchun internet kerak.</p></details>
+    <details><summary>To‘lov qildim, kod kelmadi</summary><p>Chekni botga yuborganingizdan keyin kod to‘lov tasdiqlangach keladi. Kechiksa botga yozing. Oldingi kodni qayta olish uchun botga <b>/kod</b> deb yuboring.</p></details>
+    <details><summary>Qaysi yoshdagi bolalar uchun?</summary><p>3–7 yosh. Ilovada uch guruh bor: 3–4, 5–6 va 7 yosh.</p></details>
+    <details><summary>Bolamning ma’lumotlari xavfsizmi?</summary><p>Ilova bolalardan telefon raqami, joylashuv yoki rasm so‘ramaydi. Yutuqlar faqat qurilmaning o‘zida saqlanadi. Batafsil: <a href="maxfiylik.html" style="color:var(--p)">maxfiylik siyosati</a>.</p></details>
+    <details><summary>Google Play yoki App Store’da bormi?</summary><p>Hozircha yo‘q. Android’da APK fayl orqali, iPhone va kompyuterda brauzer yoki Windows ilovasi orqali o‘rnatiladi.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Farzandingiz bugunoq boshlasin</h2>
+  <p>Yuklab olish bepul. Matematika to‘liq ochiq.</p>
+  <a class="btn y" href="#yuklash">Yuklab olish</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Bilim O‘yini</div>
+  <div style="margin-top:10px"><a href="maxfiylik.html">Maxfiylik siyosati</a><a href="shartlar.html">Foydalanish shartlari</a><a href="https://t.me/BilimOyini_uz_bot" id="foot-bot">Aloqa: Telegram bot</a></div>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.BB_SITE || {};
+  function set(id, href){ var e=document.getElementById(id); if(e && href) e.href=href; }
+  set('dl-apk', C.apk); set('dl-win', C.win); set('dl-pwa', C.pwa); set('dl-pwa-ios', C.pwa);
+  set('buy1', C.bot); set('buy2', C.bot); set('foot-bot', C.bot);
+  // qurilmani aniqlash
+  var ua = navigator.userAgent || '', id = 'p-web';
+  if (/android/i.test(ua)) id = 'p-android';
+  else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) id = 'p-ios';
+  else if (/windows/i.test(ua)) id = 'p-win';
+  // Instagram / Facebook ichki brauzeri: fayl yuklash ishlamasligi mumkin
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) {
+    var bn = document.getElementById('iab'); bn.style.display = 'block';
+    document.getElementById('iab-copy').addEventListener('click', function(){
+      var t = location.href.split('#')[0], me = this;
+      function ok(){ me.textContent = 'Nusxalandi ✓'; }
+      try { navigator.clipboard.writeText(t).then(ok, function(){ prompt('Havolani nusxalang:', t); }); }
+      catch(e){ prompt('Havolani nusxalang:', t); }
+    });
+  }
+  var el = document.getElementById(id);
+  if (el) { el.classList.add('rec'); var d = el.querySelector('details'); var wrap = el.parentNode; if (window.innerWidth < 860) wrap.insertBefore(el, wrap.firstChild); else wrap.insertBefore(el, wrap.firstChild); }
+  // video ovozi
+  var v = document.getElementById('vid'), b = document.getElementById('snd');
+  b.addEventListener('click', function(){ v.muted = !v.muted; if(!v.muted){ v.currentTime = 0; v.play(); } b.textContent = v.muted ? '🔊 Ovoz bilan' : '🔇 Ovozsiz'; });
+})();
+</script>
+</body>
+</html>
