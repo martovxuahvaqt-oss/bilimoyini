@@ -158,7 +158,13 @@ footer a{color:#fff;margin:0 10px}
 .spec{list-style:none;display:grid;gap:8px;margin:10px 0 14px;font-size:17px;color:#3c3668}
 code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12px;padding:10px 12px;font-size:14px;margin:4px 0 14px;color:#26204d}
 .cmd{background:#f1edff;border-radius:8px;padding:2px 7px;font-size:15px}
-@media (max-width:820px){.safe{grid-template-columns:1fr}.box{padding:22px 18px}}
+.maker{display:flex;gap:24px;align-items:flex-start;text-align:left}
+.maker .av{flex:none;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p3));color:#fff;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.maker h3{font-size:26px;margin-bottom:4px}
+.maker .sub{color:var(--p);font-size:16px;font-weight:900;margin-bottom:12px}
+.maker p{color:var(--mut);font-size:17px;font-weight:700;margin:0 0 12px}
+.maker p b{color:var(--ink)}
+@media (max-width:820px){.safe{grid-template-columns:1fr}.box{padding:22px 18px}.maker{flex-direction:column;gap:14px}.maker .av{width:72px;height:72px;font-size:34px}}
 </style>
 </head>
 <body>
@@ -365,6 +371,22 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
   </div>
 </div></section>
 
+<section id="yaratuvchi" style="padding-top:20px"><div class="wrap">
+  <h2>Bu o‘yinni kim yaratgan?</h2>
+  <p class="lead">Ilovani noma’lum kompaniya emas, men o‘zim yaratganman va u uchun shaxsan javob beraman.</p>
+  <div class="box maker">
+    <div class="av" aria-hidden="true">M</div>
+    <div>
+      <h3>Xushvaqt Maratov</h3>
+      <div class="sub">Bilim O‘yini muallifi · Marat</div>
+      <p>Men bolalar otasiman. Ilmiy tadqiqotchiman, matematik modellashtirish bilan shug‘ullanaman. Menga o‘qish-yozishni boshlang‘ich sinf o‘qituvchisi bo‘lgan onam, matematikani otam o‘rgatgan. Shuning uchun bola o‘ynab turib <b>haqiqiy bilim</b> olishi men uchun muhim.</p>
+      <p>O‘yin faqat vaqt o‘tkazish uchun emas, bola maktabga tayyor bo‘lishi uchun yaratilgan. Shu sababli matematika, alifbo, geometriya va yana 6 ta bo‘lim <b>hamma uchun butunlay bepul</b>, hech qanday cheklovsiz qoladi.</p>
+      <p><b>Va’dalarim:</b> ilovada reklama ham, kuzatuv ham yo‘q. Bola ma’lumoti sotilmaydi. To‘liq to‘plam yoqmasa, 7 kun ichida pulini qaytaraman. Oilamizda so‘zining ustidan chiqish eng birinchi qoida, bu yerda yozilgani shu va’da.</p>
+      <p style="margin-bottom:0">Savol, taklif yoki muammo bo‘lsa, Telegram-botga yozing: <a id="cr-bot" href="https://t.me/BilimOyini_uz_bot" style="color:var(--p);font-weight:900">@BilimOyini_uz_bot</a></p>
+    </div>
+  </div>
+</div></section>
+
 <section id="narx"><div class="wrap">
   <h2>Narx</h2>
   <p class="lead">Avval bepul sinab ko‘ring. Yoqsa, bir marta to‘lab, hammasini oching.</p>
@@ -438,7 +460,7 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 
 <footer><div class="wrap">
   <div>© 2026 Bilim O‘yini</div>
-  <div style="margin-top:10px"><a href="maxfiylik.html">Maxfiylik siyosati</a><a href="shartlar.html">Foydalanish shartlari</a><a href="https://t.me/BilimOyini_uz_bot" id="foot-bot">Aloqa: Telegram bot</a></div>
+  <div style="margin-top:10px"><a href="#yaratuvchi">Yaratuvchi haqida</a><a href="maxfiylik.html">Maxfiylik siyosati</a><a href="shartlar.html">Foydalanish shartlari</a><a href="https://t.me/BilimOyini_uz_bot" id="foot-bot">Aloqa: Telegram bot</a></div>
 </div></footer>
 
 <script src="config.js"></script>
@@ -447,7 +469,7 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
   var C = window.BB_SITE || {};
   function set(id, href){ var e=document.getElementById(id); if(e && href) e.href=href; }
   set('dl-apk', C.apk); set('dl-win', C.win); set('dl-pwa', C.pwa); set('dl-pwa-ios', C.pwa); set('dl-pwa2', C.pwa);
-  set('buy1', C.bot); set('buy2', C.bot); set('foot-bot', C.bot);
+  set('buy1', C.bot); set('buy2', C.bot); set('foot-bot', C.bot); set('cr-bot', C.bot);
   // qurilmani aniqlash
   var ua = navigator.userAgent || '', id = 'p-web';
   if (/android/i.test(ua)) id = 'p-android';
