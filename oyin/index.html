@@ -929,7 +929,7 @@ html[lang="ru"] .mode button{font-size:19px;padding-left:8px;padding-right:8px;o
    ====================================================== */
 window.BB_CONFIG = {
   appName: "Bilim O‘yini",
-  version: "2.2",
+  version: "2.6",
   author: "",              // masalan: "Maratov Xushvaqt"
   premiumEnabled: true,    // false qilsangiz — hamma bo'limlar bepul bo'ladi
   price: "100 000 so‘m",    // Premium narxi (bir martalik)
@@ -4273,22 +4273,23 @@ window.BB_HAS_AUDIO=true;
   /* ================= bosqichlar (osondan qiyinga) ================= */
   var MAXLV = BB.MAXLV = 10;
   // Har bir yosh uchun 1-bosqich va 10-bosqichning "samarali yoshi"
-  var EFF = { 3: [3, 5.6], 5: [4, 7.6], 7: [5.4, 9.2] };
+  var EFF = { 3: [4, 6.6], 5: [5.5, 9.6], 7: [7, 11.2] };
   function effOf(age, lvl) {
     var r = EFF[age] || EFF[5];
-    if (!lvl) return age;
+    if (!lvl) return (r[0] + r[1]) / 2;
     return r[0] + (r[1] - r[0]) * (Math.min(lvl, MAXLV) - 1) / (MAXLV - 1);
   }
   // v(3 yosh, 5 yosh, 7 yosh, ustoz) — samarali yoshga qarab qiymat
   function valAt(eff, a) {
-    var pts = [3, 5, 7, 9];
+    var pts = [3, 5, 7, 9, 11], n = a.length; // 5-qiymat bo'lsa, 5-qiymat — eng qiyin daraja (11 yosh)
     if (a.every(function (x) { return typeof x === 'number'; })) {
       if (eff <= 3) return a[0];
-      if (eff >= 9) return a[3];
-      var i = eff < 5 ? 0 : eff < 7 ? 1 : 2, t = (eff - pts[i]) / 2, v = a[i] + (a[i + 1] - a[i]) * t;
+      if (eff >= pts[n - 1]) return a[n - 1];
+      var i = Math.min(Math.floor((eff - 3) / 2), n - 2), t = (eff - pts[i]) / 2, v = a[i] + (a[i + 1] - a[i]) * t;
       var ints = a.every(function (x) { return x === Math.round(x); });
       return ints ? Math.round(v) : v;
     }
+    if (n > 4 && eff >= 10) return a[4];
     return eff < 4 ? a[0] : eff < 6 ? a[1] : eff < 8 ? a[2] : a[3];
   }
   function lvInfo(id) { var x = S.lv[id]; if (!x) x = S.lv[id] = { u: 1, s: [] }; return x; }
@@ -4398,7 +4399,7 @@ window.BB_HAS_AUDIO=true;
     var age = S.age || 5, eff = effOf(age, lvl);
     var ctx = {
       id: id, age: age, lvl: lvl, eff: eff, stage: stage, D: D, A: A, resume: resume, exam: g.exam, lives: s.lives,
-      v: function (a3, a5, a7, a9) { return valAt(eff, [a3, a5, a7, a9 == null ? a7 : a9]); },
+      v: function (a3, a5, a7, a9, a11) { var arr = [a3, a5, a7, a9 == null ? a7 : a9]; if (a11 != null) arr.push(a11); return valAt(eff, arr); },
       alive: alive,
       after: function (ms, f) { var t = setTimeout(function () { if (alive()) f(); }, ms); s.timers.push(t); return t; },
       every: function (ms, f) { var t = setInterval(function () { if (alive()) f(); }, ms); s.ints.push(t); return t; },
@@ -4916,13 +4917,13 @@ window.BB_HAS_AUDIO=true;
 
   /* ---------- umumiy: savol-javob ---------- */
   function quiz(ctx, cfg) {
-    var total = ctx.qn || cfg.n || ctx.v(5, 6, 7, 8), i = 0;
+    var total = ctx.qn || cfg.n || ctx.v(5, 6, 7, 8, 10), i = 0;
     function next() {
       if (!ctx.alive()) return;
       if (i >= total) { ctx.finish(); return; }
       ctx.dots(total, i);
       var q = cfg.make(i); BB.T.q = q;
-      var cols = q.cols || (q.opts.length === 3 ? 3 : 2);
+      var cols = q.cols || (q.opts.length === 3 || q.opts.length === 6 ? 3 : 2);
       var st = ctx.html('<div class="q"><div class="qt">' + q.text + '</div><button class="say" aria-label="Qayta eshitish">' + A.icon('sound') + '</button></div>' +
         (q.vis ? '<div class="vis">' + q.vis + '</div>' : '') +
         '<div class="choices' + (q.vis ? '' : ' solo') + '" style="--cols:' + cols + ';--n:' + q.opts.length + '">' + q.opts.map(function (o, j) {
@@ -5031,7 +5032,7 @@ window.BB_HAS_AUDIO=true;
         }
         var s = deck[i % deck.length], all = shuffle([s].concat(sample(pool, nOpt - 1, [s]))), cl = shuffle(PALETTE);
         return {
-          say: 'sf_' + s.id, text: s.a + ' top!', cols: nOpt === 3 ? 3 : 2, okSay: 's_' + s.id,
+          say: 'sf_' + s.id, text: s.a + ' top!', cols: nOpt === 3 || nOpt >= 6 ? 3 : 2, okSay: 's_' + s.id,
           opts: all.map(function (x, j) { return { h: A.shape(x.id, cl[j], 84), ok: x === s, aria: x.n }; })
         };
       }
@@ -5040,8 +5041,8 @@ window.BB_HAS_AUDIO=true;
 
   /* ============ 3. SANOQ ============ */
   G.sanoq = function (ctx) {
-    var max = ctx.v(5, 10, 15, 20), min = ctx.v(1, 1, 4, 8);
-    var total = ctx.v(5, 6, 7, 8), i = 0;
+    var max = ctx.v(5, 10, 15, 20), min = ctx.v(1, 1, 4, 8, 12);
+    var total = ctx.v(5, 6, 7, 8, 10), i = 0;
     var deck = shuffle(['olma', 'banan', 'joja', 'baliq', 'quyon', 'yulduz', 'gul', 'shar', 'mashina', 'kapalak', 'qulupnay', 'toshbaqa', 'ari', 'tort', 'apelsin']);
     function spots(n) {
       var cols = Math.ceil(Math.sqrt(n * 1.5)), rows = Math.ceil(n / cols), cells = [];
@@ -5055,7 +5056,9 @@ window.BB_HAS_AUDIO=true;
       if (i >= total) { ctx.finish(); return; }
       ctx.dots(total, i);
       var n = min + rnd(max - min + 1); BB.T.n = n; var ob = D.OBJ[deck[i % deck.length]], nOpt = ctx.v(3, 4, 4, 5);
-      var opts = [n]; while (opts.length < nOpt) { var c = n + pick([-3, -2, -1, 1, 2, 3]); if (c >= 1 && c <= 20 && opts.indexOf(c) < 0) opts.push(c); }
+      var cand = []; for (var cc = Math.max(1, n - 3); cc <= Math.min(20, n + 3); cc++) if (cc !== n) cand.push(cc);
+      for (var dd = 4; cand.length < nOpt - 1; dd++) { if (n - dd >= 1) cand.push(n - dd); if (n + dd <= 20) cand.push(n + dd); }
+      var opts = [n].concat(shuffle(cand).slice(0, nOpt - 1));
       opts = shuffle(opts);
       var objs = spots(n).map(function (p, k) {
         return '<button class="cobj emo" data-k="' + k + '" style="left:' + p[0].toFixed(1) + '%;top:' + p[1].toFixed(1) + '%;animation-delay:' + (k * .04) + 's" aria-label="' + esc(ob.n) + '">' + ob.e + '</button>';
@@ -5117,7 +5120,7 @@ window.BB_HAS_AUDIO=true;
       };
     }
     function play() {
-      var pool = D.LETTERS.slice(0, ctx.v(10, 20, 29, 29)), nOpt = ctx.v(3, 4, 4, 5);
+      var pool = D.LETTERS.slice(0, ctx.v(10, 20, 29, 29)), nOpt = ctx.v(3, 4, 4, 5, 6);
       var deck = shuffle(pool);
       quiz(ctx, {
         make: function (i) {
@@ -5129,9 +5132,9 @@ window.BB_HAS_AUDIO=true;
           var onOk = function () { S.learned[L.i] = 1; BB.save(); };
           if (starts) {
             var o = D.OBJ[L.w];
-            return { say: 'ls_' + L.i, text: esc(o.n) + ' qaysi harf bilan boshlanadi?', vis: '<span class="big-emo emo">' + o.e + '</span>', opts: opts, okSay: 'lw_' + L.i, onOk: onOk, cols: nOpt === 3 ? 3 : 2 };
+            return { say: 'ls_' + L.i, text: esc(o.n) + ' qaysi harf bilan boshlanadi?', vis: '<span class="big-emo emo">' + o.e + '</span>', opts: opts, okSay: 'lw_' + L.i, onOk: onOk, cols: nOpt === 3 || nOpt >= 6 ? 3 : 2 };
           }
-          return { say: 'lf_' + L.i, text: '«' + esc(L.u) + '» harfini top!', opts: opts, okSay: 'lw_' + L.i, onOk: onOk, cols: nOpt === 3 ? 3 : 2 };
+          return { say: 'lf_' + L.i, text: '«' + esc(L.u) + '» harfini top!', opts: opts, okSay: 'lw_' + L.i, onOk: onOk, cols: nOpt === 3 || nOpt >= 6 ? 3 : 2 };
         }
       });
     }
@@ -5139,11 +5142,11 @@ window.BB_HAS_AUDIO=true;
 
   /* ============ 5. JUFTINI TOP (xotira) ============ */
   G.juftlar = function (ctx) {
-    var pairs = ctx.v(2, 4, 6, 8), cols = pairs <= 3 ? 3 : 4;
+    var pairs = ctx.v(2, 4, 6, 8, 10), cols = pairs <= 3 ? 3 : pairs >= 10 ? 5 : 4;
     var pool = sample(D.ZOO.concat(['olma', 'banan', 'raketa', 'mashina', 'tort', 'shar', 'kapalak']), pairs);
     var cards = shuffle(pool.concat(pool)); BB.T.cards = cards;
     var st = ctx.html('<div class="q"><div class="qt">Bir xil rasmlarni top!</div><button class="say" aria-label="Qayta eshitish">' + A.icon('sound') + '</button></div>' +
-      '<div class="mem" style="--cols:' + cols + ';max-width:' + (cols === 3 ? 440 : 560) + 'px">' + cards.map(function (k, i) {
+      '<div class="mem" style="--cols:' + cols + ';max-width:' + (cols === 3 ? 440 : cols === 5 ? 660 : 560) + 'px">' + cards.map(function (k, i) {
         return '<button class="mc" data-i="' + i + '" aria-label="Karta"><div class="in"><div class="f"></div><div class="b emo">' + D.OBJ[k].e + '</div></div></button>';
       }).join('') + '</div>');
     ctx.dots(pairs, 0); ctx.say('juft');
@@ -5190,7 +5193,7 @@ window.BB_HAS_AUDIO=true;
       };
     }
     function play() {
-      var pool = D.ZOO.slice(0, ctx.v(10, 16, 99, 99)), nOpt = ctx.v(3, 4, 4, 5);
+      var pool = D.ZOO.slice(0, ctx.v(10, 16, 99, 99)), nOpt = ctx.v(3, 4, 4, 5, 6);
       var deck = shuffle(pool), sounders = Object.keys(D.SOUNDS);
       quiz(ctx, {
         make: function (i) {
@@ -5200,7 +5203,7 @@ window.BB_HAS_AUDIO=true;
           return {
             say: (bySound ? 'as_' : 'af_') + k,
             text: bySound ? 'Kim «' + esc(D.SOUNDS[k].toLowerCase()) + '» deydi?' : esc(D.OBJ[k].a) + ' top!',
-            okSay: D.SOUNDS[k] ? 'ai_' + k : 'o_' + k, cols: nOpt === 3 ? 3 : 2,
+            okSay: D.SOUNDS[k] ? 'ai_' + k : 'o_' + k, cols: nOpt === 3 || nOpt >= 6 ? 3 : 2,
             opts: all.map(function (x) { return { h: emo(D.OBJ[x].e), ok: x === k, aria: D.OBJ[x].n }; })
           };
         }
@@ -5288,7 +5291,7 @@ window.BB_HAS_AUDIO=true;
   /* ============ 8. SHARLAR ============ */
   G.sharlar = function (ctx) {
     var kind = pick(ctx.v(['c'], ['c', 'n'], ['n', 'l'], ['l', 'n']));
-    var goal = ctx.v(5, 6, 6, 8), got = 0, target, say, badge, labelOf, colorOf;
+    var goal = ctx.v(5, 6, 6, 8, 10), got = 0, target, say, badge, labelOf, colorOf;
     var cols6 = D.COLORS.slice(0, 6);
     if (kind === 'c') {
       target = pick(cols6); say = 'pc_' + target.id;
@@ -5302,7 +5305,7 @@ window.BB_HAS_AUDIO=true;
     var sky = st.querySelector('#sky'), live = [], raf = 0, last = 0, spawnT = 0, onScreenTarget = 0;
     ctx.dots(goal, 0);
     st.querySelector('.say').onclick = function () { ctx.say(say); };
-    var speed = ctx.v(50, 70, 85, 110), every = ctx.v(1200, 950, 950, 780);
+    var speed = ctx.v(50, 70, 85, 110, 140), every = ctx.v(1200, 950, 950, 780, 620);
     function mk(isT) {
       var col, lab = '', tc = '#fff';
       if (kind === 'c') { col = isT ? target.hex : pick(cols6.filter(function (c) { return c !== target; })).hex; }
@@ -5356,7 +5359,7 @@ window.BB_HAS_AUDIO=true;
   /* ============ 9. SOYALAR ============ */
   G.soyalar = function (ctx) {
     var groups = [D.ZOO, D.inCat('transport'), D.inCat('meva'), D.inCat('sabzavot')];
-    var nOpt = ctx.v(3, 4, 4, 5);
+    var nOpt = ctx.v(3, 4, 4, 5, 6);
     quiz(ctx, {
       make: function () {
         var gi = rnd(groups.length), grp = groups[gi], k = pick(grp);
@@ -5366,7 +5369,7 @@ window.BB_HAS_AUDIO=true;
         return {
           say: animal ? 'soya_kim' : 'soya_nima', text: animal ? 'Bu kimning soyasi?' : 'Bu nimaning soyasi?',
           vis: '<span class="shadow-emo emo" id="shd">' + D.OBJ[k].e + '</span>', okSay: D.SOUNDS[k] ? 'ai_' + k : 'o_' + k,
-          cols: nOpt === 3 ? 3 : 2,
+          cols: nOpt === 3 || nOpt >= 6 ? 3 : 2,
           opts: all.map(function (x) { return { h: emo(D.OBJ[x].e), ok: x === k, aria: D.OBJ[x].n }; }),
           onOk: function (b, st) { st.querySelector('#shd').classList.add('reveal'); BB.Snd.sparkle(); }
         };
@@ -5545,31 +5548,31 @@ window.BB_HAS_AUDIO=true;
   /* ============ 14. MANTIQ ============ */
   G.mantiq = function (ctx) {
     var pools = [D.inCat('meva'), D.ZOO, D.inCat('transport'), D.inCat('sabzavot')];
-    var pats = ctx.v(['AB'], ['AB', 'AAB', 'ABB'], ['ABC', 'AABB', 'ABB', 'AAB'], ['ABC', 'AABB', 'ABBC', 'AABC']);
+    var pats = ctx.v(['AB'], ['AB', 'AAB', 'ABB'], ['ABC', 'AABB', 'ABB', 'AAB'], ['ABC', 'AABB', 'ABBC', 'AABC'], ['ABBC', 'AABC', 'ABCD', 'AABBC', 'ABCC']);
     quiz(ctx, {
       make: function (i) {
         var t = i % 3;
         if (t === 0) {
-          var p = pick(pats), syms = sample(D.ZOO.concat(D.inCat('meva')), 3), seq = [];
-          var map = { A: syms[0], B: syms[1], C: syms[2] }, len = p.length * 2 + (p.length === 2 ? 1 : 0);
+          var p = pick(pats), syms = sample(D.ZOO.concat(D.inCat('meva')), 4), seq = [];
+          var map = { A: syms[0], B: syms[1], C: syms[2], D: syms[3] }, len = p.length * 2 + (p.length === 2 ? 1 : 0);
           for (var k = 0; k < len + 1; k++) seq.push(map[p[k % p.length]]);
-          var ans = seq.pop(), choices = shuffle(p.indexOf('C') >= 0 ? syms : [syms[0], syms[1], pick(D.inCat('transport'))]);
+          var ans = seq.pop(), used = p.indexOf('D') >= 0 ? syms : syms.slice(0, 3), choices = shuffle(p.indexOf('C') >= 0 ? used : [syms[0], syms[1], pick(D.inCat('transport'))]);
           return {
-            say: 'lg_keyingi', text: 'Keyingisi qaysi?', cols: 3,
+            say: 'lg_keyingi', text: 'Keyingisi qaysi?', cols: choices.length === 4 ? 2 : 3,
             vis: '<div class="seq">' + seq.map(function (k) { return emo(D.OBJ[k].e); }).join('') + '<span class="qm">?</span></div>',
             opts: choices.map(function (k) { return { h: emo(D.OBJ[k].e), ok: k === ans, aria: D.OBJ[k].n }; })
           };
         }
         if (t === 1) {
           var gi = rnd(pools.length), oi; do { oi = rnd(pools.length); } while (oi === gi);
-          var n = ctx.v(3, 4, 4, 5), same = sample(pools[gi], n - 1), odd = pick(pools[oi]);
+          var n = ctx.v(3, 4, 4, 5, 6), same = sample(pools[gi], n - 1), odd = pick(pools[oi]);
           var all = shuffle(same.concat([odd]));
           return {
-            say: 'lg_ortiqcha', text: 'Qaysi biri ortiqcha?', cols: n === 3 ? 3 : 2, okSay: 'o_' + odd,
+            say: 'lg_ortiqcha', text: 'Qaysi biri ortiqcha?', cols: n === 3 || n === 6 ? 3 : 2, okSay: 'o_' + odd,
             opts: all.map(function (k) { return { h: emo(D.OBJ[k].e), ok: k === odd, aria: D.OBJ[k].n }; })
           };
         }
-        var big = Math.random() < .5, k2 = pick(D.ZOO.concat(D.inCat('meva'))), sizes = shuffle(ctx.v([28, 50, 76], [26, 40, 56, 76], [26, 40, 56, 76], [30, 40, 50, 62]));
+        var big = Math.random() < .5, k2 = pick(D.ZOO.concat(D.inCat('meva'))), sizes = shuffle(ctx.v([28, 50, 76], [26, 40, 56, 76], [26, 40, 56, 76], [30, 40, 50, 62], [34, 42, 50, 58, 66]));
         var target = big ? Math.max.apply(null, sizes) : Math.min.apply(null, sizes);
         return {
           say: big ? 'lg_katta' : 'lg_kichik', text: big ? 'Eng kattasini top!' : 'Eng kichigini top!', cols: sizes.length === 3 ? 3 : 2,
@@ -5776,7 +5779,7 @@ window.BB_HAS_AUDIO=true;
     var age = ctx.age, max = age === 3 ? 5 : age === 5 ? 10 : 20;
     var list = [{ t: 'Sonlar', ic: '🔢', bg: '#26c6da', go: function () { numbers(max); } }];
     if (age === 3) list.push({ t: 'Sanaymiz', ic: '👆', bg: '#66bb6a', go: function () { G.sanoq(ctx); } });
-    var hi = ctx.v(5, 10, 20, 20), nO = ctx.v(3, 3, 3, 4);
+    var hi = ctx.v(5, 10, 20, 20), nO = ctx.v(3, 3, 3, 4, 5);
     list.push({ t: 'Qo‘shamiz', ic: '➕', bg: '#ff7043', go: function () { add(hi); } });
     if (age >= 5) list.push({ t: 'Ayiramiz', ic: '➖', bg: '#7e57c2', go: function () { subtract(hi); } });
     if (age === 7) list.push({ t: 'Yashiringan son', ic: '❓', bg: '#ec407a', go: missing });
@@ -5816,7 +5819,7 @@ window.BB_HAS_AUDIO=true;
     function add(hi) {
       H.quiz(ctx, {
         make: function (i) {
-          var a, b, lim = hi === 20 ? 10 : hi;
+          var a, b, lim = hi === 20 ? (ctx.eff >= 9.5 ? 15 : 10) : hi;
           do { a = 1 + rnd(lim - 1); b = 1 + rnd(lim - 1); } while (a + b > hi || (hi === 20 && i < 2 && a + b > 10));
           var c = a + b, e = D.OBJ[pick(MOBJ)].e, stRef = null;
           return {
@@ -5836,7 +5839,7 @@ window.BB_HAS_AUDIO=true;
     function subtract(hi) {
       H.quiz(ctx, {
         make: function (i) {
-          var tot = 3 + rnd((hi === 20 ? 15 : hi) - 2), away = 1 + rnd(tot - 1), left = tot - away, e = D.OBJ[pick(MOBJ)].e, stRef = null;
+          var tot = 3 + rnd((hi === 20 ? (ctx.eff >= 9.5 ? 18 : 15) : hi) - 2), away = 1 + rnd(tot - 1), left = tot - away, e = D.OBJ[pick(MOBJ)].e, stRef = null;
           var ids = shuffle(range(0, tot - 1)).slice(0, away);
           return {
             say: i === 0 ? ['m_ayir', 'n_' + tot, 'm_minus', 'n_' + away, 'm_necha'] : ['n_' + tot, 'm_minus', 'n_' + away, 'm_necha'],
@@ -6015,7 +6018,7 @@ window.BB_HAS_AUDIO=true;
 
     /* --- Top-chi: shakl yoki jismni top --- */
     function findQuiz() {
-      var nOpt = ctx.v(3, 4, 4, 5);
+      var nOpt = ctx.v(3, 4, 4, 5, 6);
       H.quiz(ctx, {
         make: function (i) {
           if (i % 2 === 0) {
@@ -6219,7 +6222,7 @@ window.BB_HAS_AUDIO=true;
       });
     }
     function bodyQuiz() {
-      var total = ctx.v(5, 6, 7, 8), i = 0, deck = shuffle(body);
+      var total = ctx.v(5, 6, 7, 8, 10), i = 0, deck = shuffle(body);
       var st = ctx.html('<div class="q"><div class="qt" id="bq"></div>' + sayBtn() + '</div><div class="bodywrap solo"><div class="kidbox">' + A.body() + '</div></div>');
       var cur = null, tries = 0, done = false;
       function ask() { return ctx.say(i === 0 && tries === 0 ? ['ti_tana_top', L.id + '_b' + cur.k] : L.id + '_b' + cur.k); }
