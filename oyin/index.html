@@ -2541,7 +2541,17 @@ window.BB_HAS_AUDIO=true;
 "Onlayn: ochiq xonalar": "Онлайн: открытые комнаты",
 "Onlayn shaxmat: ochiq o'yinchilar ro'yxati": "Онлайн-шахматы: список открытых игроков",
 "Ruxsat": "Разрешено",
-"Yopiq": "Закрыто"
+"Yopiq": "Закрыто",
+"Onlayn rejim o'chiq": "Онлайн-режим выключен",
+"Onlayn shaxmat internet orqali ishlaydi. Uni faqat ota-ona yoqadi. Serverga ismingiz yuborilmaydi: faqat rasm-belgi va umumiy nom. Chat yo'q.": "Онлайн-шахматы работают через интернет. Включает только родитель. Ваше имя на сервер не отправляется: только значок-картинка и общее имя. Чата нет.",
+"Yoqish (ota-ona)": "Включить (родитель)",
+"Serverga ulanilmoqda…": "Подключение к серверу…",
+"Server uyg'onmoqda, bir daqiqagacha kuting.": "Сервер просыпается, подождите до минуты.",
+"Onlayn shaxmat hozircha ishlamayapti": "Онлайн-шахматы сейчас недоступны",
+"Internetni tekshirib, keyinroq urinib ko'ring. Hozircha «Do'st bilan» rejimida bir telefonda navbatma-navbat o'ynang.": "Проверьте интернет и попробуйте позже. Пока играйте в режиме «С другом» на одном телефоне по очереди.",
+"Onlayn shaxmat (internet kerak)": "Онлайн-шахматы (нужен интернет)",
+"Shaxmat: kuchli kompyuter va onlayn xona ochish": "Шахматы: сильный компьютер и своя онлайн-комната",
+"Reklama yo'q, begona odam bilan yozishmaysiz. Yutuqlar shu qurilmada saqlanadi. Onlayn shaxmat yoqilmaguncha hech qayerga hech narsa yuborilmaydi; yoqilsa ham ismingiz yuborilmaydi, faqat rasm-belgi va umumiy nom.": "Рекламы нет, с чужими людьми не переписываетесь. Достижения хранятся на этом устройстве. Пока онлайн-шахматы не включены, ничего никуда не отправляется; и после включения ваше имя не отправляется, только значок-картинка и общее имя."
 }; for (var k in d) R.ru[k] = d[k]; })();
 
 /* ru ovoz qatorlari (kalit bo'yicha) */
@@ -3594,7 +3604,17 @@ window.BB_HAS_AUDIO=true;
 "Xonangiz ro'yxatda ko'rinyapti. Do'stingiz bo'lsa, shu kodni unga ham ayting.": "Your room is shown in the list. If you have a friend, tell them this code too.",
 "Onlayn shaxmat: ochiq o'yinchilar ro'yxati": "Online chess: open players list",
 "Ruxsat": "Allowed",
-"Yopiq": "Closed"
+"Yopiq": "Closed",
+"Onlayn rejim o'chiq": "Online mode is off",
+"Onlayn shaxmat internet orqali ishlaydi. Uni faqat ota-ona yoqadi. Serverga ismingiz yuborilmaydi: faqat rasm-belgi va umumiy nom. Chat yo'q.": "Online chess works over the internet. Only a parent can turn it on. Your name is not sent to the server: only the picture icon and a generic name. No chat.",
+"Yoqish (ota-ona)": "Turn on (parent)",
+"Serverga ulanilmoqda…": "Connecting to the server…",
+"Server uyg'onmoqda, bir daqiqagacha kuting.": "The server is waking up, please wait up to a minute.",
+"Onlayn shaxmat hozircha ishlamayapti": "Online chess is unavailable right now",
+"Internetni tekshirib, keyinroq urinib ko'ring. Hozircha «Do'st bilan» rejimida bir telefonda navbatma-navbat o'ynang.": "Check your internet and try again later. For now play “Friend” mode on one phone, taking turns.",
+"Onlayn shaxmat (internet kerak)": "Online chess (internet needed)",
+"Shaxmat: kuchli kompyuter va onlayn xona ochish": "Chess: a stronger computer and your own online room",
+"Reklama yo'q, begona odam bilan yozishmaysiz. Yutuqlar shu qurilmada saqlanadi. Onlayn shaxmat yoqilmaguncha hech qayerga hech narsa yuborilmaydi; yoqilsa ham ismingiz yuborilmaydi, faqat rasm-belgi va umumiy nom.": "No ads, no chatting with strangers. Achievements are stored on this device. Until online chess is turned on, nothing is sent anywhere; even when on, your name is not sent, only the picture icon and a generic name."
 }; for (var k in d) R.en[k] = d[k]; })();
 
 /* en ovoz qatorlari (kalit bo'yicha) */
@@ -3923,7 +3943,7 @@ window.BB_HAS_AUDIO=true;
     age: store.get('age', 0),
     stars: store.get('stars', legacy),
     stats: store.get('stats', {}),
-    set: Object.assign({ voice: true, sfx: true, music: true, limit: 0, abc: 'new', lobby: false }, store.get('set', {})),
+    set: Object.assign({ voice: true, sfx: true, music: true, limit: 0, abc: 'new', lobby: false, online: false }, store.get('set', {})),
     premium: !!store.get('prem', false),
     day: store.get('day', { d: today(), s: 0 }),
     paint: store.get('paint', {}),
@@ -4668,12 +4688,13 @@ window.BB_HAS_AUDIO=true;
       '<div class="set"><span>Til</span>' + seg('lang', S.lang || 'uz', BB.LANGS.map(function (l) { return [l.id, l.f + ' ' + l.n]; })) + '</div>' +
       '<div class="set"><span>Yosh</span>' + seg('age', S.age, [[3, '3–4'], [5, '5–6'], [7, '7']]) + '</div>' +
       (!S.lang || S.lang === 'uz' ? '<div class="set"><span>Alifbo (harflar)</span>' + seg('abc', S.set.abc, [['new', 'Yangi: Ğ Ö Ş Ç'], ['old', 'Eski: G‘ O‘ Sh Ch']]) + '</div>' : '') +
-      (!BB.play.on && BB.Net && BB.Net.ok ? '<div class="set"><span>Onlayn shaxmat: ochiq o‘yinchilar ro‘yxati</span>' + seg('lobby', S.set.lobby, [[true, 'Ruxsat'], [false, 'Yopiq']]) + '</div>' : '') +
+      (BB.play.on ? '<div class="set"><span>Onlayn shaxmat (internet kerak)</span>' + seg('online', S.set.online, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' : '') +
+      (BB.Net && BB.Net.ok ? '<div class="set"><span>Onlayn shaxmat: ochiq o‘yinchilar ro‘yxati</span>' + seg('lobby', S.set.lobby, [[true, 'Ruxsat'], [false, 'Yopiq']]) + '</div>' : '') +
       '<div class="set"><span>Ovozli ko‘rsatma</span>' + seg('voice', S.set.voice, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Musiqa</span>' + seg('music', S.set.music, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Tovush effektlari</span>' + seg('sfx', S.set.sfx, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Kunlik ekran vaqti</span>' + seg('limit', S.set.limit, [[0, 'Cheksiz'], [15, '15 daq'], [30, '30 daq'], [45, '45 daq']]) + '</div></div>' +
-      '<div class="pcard"><h3>Ilova haqida</h3><p>' + emo('🔒') + ' Reklama yo‘q, begona odam bilan yozishmaysiz. Yutuqlar shu qurilmada saqlanadi' + (BB.play.on ? ', hech qayerga yuborilmaydi.' : '; reytingda faqat o‘zingiz ruxsat bersangiz ism (familiyasiz), avatar va ballar ko‘rinadi.') + '</p>' +
+      '<div class="pcard"><h3>Ilova haqida</h3><p>' + emo('🔒') + ' Reklama yo‘q, begona odam bilan yozishmaysiz. Yutuqlar shu qurilmada saqlanadi' + (BB.play.on ? '. Onlayn shaxmat yoqilmaguncha hech qayerga hech narsa yuborilmaydi; yoqilsa ham ismingiz yuborilmaydi, faqat rasm-belgi va umumiy nom.' : '; reytingda faqat o‘zingiz ruxsat bersangiz ism (familiyasiz), avatar va ballar ko‘rinadi.') + '</p>' +
       '<p>' + emo('📶') + ' Ilova internetsiz ham ishlaydi.</p>' +
       (installEvt ? '<p><button class="btn" id="instBtn">Telefonga o‘rnatish</button></p>' : '') +
       '<p class="small">' + esc(CFG.appName || 'Bilim O‘yini') + ' · versiya ' + esc(CFG.version || '2.0') + (CFG.author ? ' · ' + esc(CFG.author) : '') + '</p>' +
@@ -4691,6 +4712,7 @@ window.BB_HAS_AUDIO=true;
         save(); $$('button', b.parentNode).forEach(function (x) { x.classList.toggle('on', x === b); });
         if (key === 'music') Snd.music(v);
         if (key === 'abc' && BB.alpha) BB.alpha();
+        if (key === 'online') { if (v) BB.Net.init(70000); else BB.Net.off(); }
         return;
       }
       if (e.target.closest('#playBuy')) { try { var pm = $('#playMsg'); if (pm) pm.textContent = 'Google Play ochilmoqda…'; window.BBNative.buy(); } catch (x) { } return; }
@@ -6910,7 +6932,7 @@ window.BB_HAS_AUDIO=true;
       { t: 'Kompyuter bilan', ic: '🤖', bg: '#5c6bc0', go: cpuMenu },
       { t: 'Do‘st bilan', ic: '🧑‍🤝‍🧑', bg: '#26a69a', go: function () { start({ mode: 'two' }); } },
       { t: 'Onlayn', ic: '🌐', bg: '#ef6c00', go: onlineMenu }
-    ].filter(function (m) { return !(window.BB_PLAY && m.go === onlineMenu); }));
+    ]);
     function needPrem() { if (BB.locked(def)) { BB.showLock(def); return true; } return false; }
 
     /* ---------- kompyuter darajasi ---------- */
@@ -6952,8 +6974,16 @@ window.BB_HAS_AUDIO=true;
           '<div class="lbmsg">Hozir hech kim kutmayapti. «Tezkor o‘yin»ni bosing: siz birinchi bo‘lsangiz, boshqa o‘yinchi kelishi bilan o‘yin boshlanadi.</div>';
       }).catch(function (e) { nerr(e); }).then(function () { if (tok === lobTok) ctx.after(4000, function () { lobbyLoop(tok); }); });
     }
-    function onlineMenu() {
+    function playOff() { return !!window.BB_PLAY && !S.set.online; }
+    function wakeNet() { // server (bepul tarif) uxlab qolgan bo'lishi mumkin: uyg'otamiz va kutamiz
+      var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>' + emo('🌐') + ' Serverga ulanilmoqda…</h3><div class="waitdots"><i></i><i></i><i></i></div><p class="small">Server uyg‘onmoqda, bir daqiqagacha kuting.</p><div class="btns"><button class="btn g" data-a="x">Bekor</button></div></div>');
+      BB.Net.init(70000); var n = 0, alive = true; ctx.onExit(function () { alive = false; });
+      st.onclick = function (e) { if (e.target.closest('[data-a="x"]')) { alive = false; onlineMenu(true); } };
+      (function chk() { if (!alive || !ctx.alive()) return; if (BB.Net.ok) { onlineMenu(true); return; } if (++n > 80) { onlineMenu(true); return; } ctx.after(900, chk); })();
+    }
+    function onlineMenu(noWake) {
       var tok = ++lobTok;
+      if (!BB.Net.ok && !noWake && !playOff()) { BB.Net.init(70000); if (BB.Net.can) return wakeNet(); }
       var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>' + emo('🌐') + ' Onlayn shaxmat</h3>' +
         (BB.Net.ok ? '<div class="onlb"><button class="btn y" data-a="quick">' + emo('⚡') + ' Tezkor o‘yin</button>' +
           lobbyBox() +
@@ -6961,7 +6991,8 @@ window.BB_HAS_AUDIO=true;
           '<label class="pubsw"><input type="checkbox" id="pubc"> ' + emo('🌍') + ' Ochiq xona (ro‘yxatda ko‘rinadi)</label>' +
           '<div class="joinrow"><input id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="KOD"><button class="btn" data-a="join">' + emo('🔑') + ' Kirish</button></div></div>' +
           '<p class="small">Do‘stingiz bilan o‘ynash uchun xona oching: 4 belgili kod chiqadi, uni do‘stingizga ayting. Tasodifiy o‘yinchi bilan o‘ynash uchun «Tezkor o‘yin»ni bosing yoki ro‘yxatdan tanlang. Chat yo‘q: faqat shaxmat.</p>'
-          : '<div class="soon"><div class="emo">🛠️</div><b>Onlayn shaxmat tez orada ochiladi!</b><p>Hozircha «Do‘st bilan» rejimida bir telefonda navbatma-navbat o‘ynang.</p></div>') + '</div>');
+          : playOff() ? '<div class="soon"><div class="emo">🔒</div><b>Onlayn rejim o‘chiq</b><p>Onlayn shaxmat internet orqali ishlaydi. Uni faqat ota-ona yoqadi. Serverga ismingiz yuborilmaydi: faqat rasm-belgi va umumiy nom. Chat yo‘q.</p><button class="btn v" data-a="enable">' + emo('🔑') + ' Yoqish (ota-ona)</button></div>'
+          : '<div class="soon"><div class="emo">🛠️</div><b>Onlayn shaxmat hozircha ishlamayapti</b><p>Internetni tekshirib, keyinroq urinib ko‘ring. Hozircha «Do‘st bilan» rejimida bir telefonda navbatma-navbat o‘ynang.</p></div>') + '</div>');
       ctx.say('p_onlayn');
       if (BB.Net.ok && lobAllowed()) lobbyLoop(tok);
       st.onclick = function (e) {
@@ -6969,6 +7000,7 @@ window.BB_HAS_AUDIO=true;
         if (row) { BB.Snd.tap(); join(row.dataset.c); return; }
         var b = e.target.closest('[data-a]'); if (!b) return; BB.Snd.tap();
         var a = b.dataset.a;
+        if (a === 'enable') { BB.gate(function () { S.set.online = true; BB.save(); BB.Snd.sparkle(); wakeNet(); }); return; }
         if (a === 'allow') askLobby(onlineMenu);
         else if (a === 'quick') { if (!lobAllowed()) { askLobby(quick); return; } quick(); }
         else if (a === 'new') {
@@ -8380,13 +8412,15 @@ window.BB_HAS_AUDIO=true;
 
   /* ================= tarmoq (ixtiyoriy server) ================= */
   var Net = BB.Net = { ok: false, base: '' };
-  Net.init = function () {
-    if (window.BB_PLAY) return; // Play versiyasi: server yo'q, hech narsa yuborilmaydi
+  Net.init = function (ms) {
+    if (window.BB_PLAY && !(S.set && S.set.online)) return; // Play versiyasi: ota-ona onlayn rejimni yoqmaguncha serverga hech narsa yuborilmaydi
     var base = String(CFG.api || '').replace(/\/$/, '');
     if (!base && !/^https?:$/.test(location.protocol)) return;
     if (!base && window.BB_NO_SW) return; // artifact (namoyish) — server yo'q
-    Net.req('GET', '/api/ping', null, base).then(function (j) { if (j && j.ok) { Net.ok = true; Net.base = base; Net.lang = j.langs; } }).catch(function () { });
+    Net.can = true; if (Net.pinging) return; Net.pinging = true;
+    Net.req('GET', '/api/ping', null, base, ms || 7000).then(function (j) { if (j && j.ok) { Net.ok = true; Net.base = base; Net.lang = j.langs; } }).catch(function () { }).then(function () { Net.pinging = false; });
   };
+  Net.off = function () { Net.ok = false; Net.can = false; };
   Net.req = function (method, path, body, base, ms) {
     var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ac) ac.abort(); }, ms || 7000);
     return fetch((base != null ? base : Net.base) + path, { method: method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal: ac ? ac.signal : undefined, cache: 'no-store' })
@@ -8395,8 +8429,12 @@ window.BB_HAS_AUDIO=true;
   function rid(n) { var s = '', c = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   BB.ident = function () { // bolaning anonim identifikatori (rating va onlayn shaxmat uchun)
     if (!S.prof.uid) { S.prof.uid = rid(10); S.prof.tok = rid(18); BB.save(); }
-    return { uid: S.prof.uid, tok: S.prof.tok, name: firstName(), av: S.prof.av || '🦊', prem: S.premium ? 1 : 0 };
+    return { uid: S.prof.uid, tok: S.prof.tok, name: window.BB_PLAY ? anonName() : firstName(), av: S.prof.av || '🦊', prem: S.premium ? 1 : 0 };
   };
+  function anonName() { // Google Play (bolalar siyosati): serverga bolaning yozgan ismi yuborilmaydi, faqat umumiy nom
+    var u = String(S.prof.uid || ''), h = 0; for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 900;
+    return BB.pick({ uz: 'Bola', ru: 'Малыш', en: 'Kid' }) + ' ' + (100 + h);
+  }
   function firstName() { return String(S.prof.name || '').trim().split(/\s+/)[0].slice(0, 14) || BB.pick({ uz: 'Bola', ru: 'Малыш', en: 'Kid' }); }
   BB.firstName = firstName;
   var syncT = null;
@@ -8724,7 +8762,7 @@ window.BB_HAS_AUDIO=true;
     var items = [
       ['🎮', P({ uz: paid + ' ta qo‘shimcha o‘yin bo‘limi — barcha bosqichlari bilan', ru: paid + ' дополнительных раздела игр — со всеми уровнями', en: paid + ' extra game sections — with every level' })],
       ['📖', P({ uz: tales + ' ta ertak ovoz va effektlar bilan (3 tasi bepul)', ru: tales + ' сказок с озвучкой и эффектами (3 бесплатно)', en: tales + ' tales with voice and effects (3 are free)' })],
-      ['♟️', window.BB_PLAY ? P({ uz: 'Shaxmat: kuchli kompyuter bilan o‘ynash', ru: 'Шахматы: сильный компьютер-соперник', en: 'Chess: a stronger computer opponent' }) : P({ uz: 'Shaxmat: kuchli kompyuter va onlayn xona ochish', ru: 'Шахматы: сильный компьютер и своя онлайн-комната', en: 'Chess: a stronger computer and your own online room' })],
+      ['♟️', P({ uz: 'Shaxmat: kuchli kompyuter va onlayn xona ochish', ru: 'Шахматы: сильный компьютер и своя онлайн-комната', en: 'Chess: a stronger computer and your own online room' })],
       ['📜', P({ uz: 'Ism yozilgan yorliqlar va imtihon sertifikatlari', ru: 'Грамоты и сертификаты с именем ребёнка', en: 'Certificates with your child’s name' })],
       ['🚫', P({ uz: 'Reklamasiz. Bir martalik to‘lov, obuna emas', ru: 'Без рекламы. Разовая оплата, не подписка', en: 'No ads. One-time payment, not a subscription' })]
     ];
