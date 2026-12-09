@@ -855,6 +855,21 @@ svg.cp .pb .eye{fill:#fff}
 .seg[data-set="lang"]{flex:1 1 100%;flex-wrap:nowrap}.seg[data-set="lang"] button{flex:1;padding:8px 6px;font-size:14px;white-space:nowrap}
 html[lang="ru"] .mode button{font-size:19px;padding-left:8px;padding-right:8px;overflow-wrap:anywhere}
 
+/* onlayn shaxmat: ochiq xonalar ro'yxati */
+.btn.y{background:var(--sun);box-shadow:0 6px 0 var(--sun2)}
+.lobby{width:100%;background:#fff;border-radius:22px;padding:10px 10px 12px;box-shadow:var(--sh);text-align:left}
+.lbh{font-weight:900;font-size:17px;margin:2px 4px 8px;color:var(--ink)}
+.lbl{display:flex;flex-direction:column;gap:8px;max-height:36vh;overflow:auto}
+.lbmsg{font-size:14px;color:var(--ink2);padding:4px 6px;text-align:center;font-weight:700}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#f3f0ff;border-radius:16px;padding:8px 12px;font:inherit;font-weight:900;font-size:18px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #d8d3ea;text-align:left}
+.lrow:active{transform:translateY(3px);box-shadow:0 1px 0 #d8d3ea}
+.lrow .av{font-size:30px;line-height:1}
+.lrow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .lpr{font-style:normal}
+.lrow .lgo{background:var(--violet);color:#fff;border-radius:14px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.pubsw{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--ink2);cursor:pointer}
+.pubsw input{width:22px;height:22px;accent-color:var(--violet)}
+
 </style>
 </head>
 <body>
@@ -935,7 +950,7 @@ html[lang="ru"] .mode button{font-size:19px;padding-left:8px;padding-right:8px;o
    ====================================================== */
 window.BB_CONFIG = {
   appName: "Bilim O‘yini",
-  version: "2.7",
+  version: "2.8",
   author: "",              // masalan: "Maratov Xushvaqt"
   premiumEnabled: true,    // false qilsangiz — hamma bo'limlar bepul bo'ladi
   price: "100 000 so‘m",    // Premium narxi (bir martalik)
@@ -2511,7 +2526,22 @@ window.BB_HAS_AUDIO=true;
 "Xo'p!": "Хорошо!",
 "katak": "клетка",
 "Bir yurishda mot": "Мат в один ход",
-"Suvda yashaydi va quruqlikda yashaydi": "Живут в воде и на суше"
+"Suvda yashaydi va quruqlikda yashaydi": "Живут в воде и на суше",
+"Onlayn shaxmat": "Онлайн-шахматы",
+"Tezkor o'yin": "Быстрая игра",
+"Ochiq xona (ro'yxatda ko'rinadi)": "Открытая комната (видна в списке)",
+"Kutayotgan o'yinchilar": "Ждут игроков",
+"Begona o'yinchilar ro'yxatini ko'rish uchun ota-ona ruxsati kerak.": "Чтобы видеть список других игроков, нужно разрешение родителя.",
+"Ruxsat berish (ota-ona)": "Разрешить (родитель)",
+"O'ynash": "Играть",
+"Hozir hech kim kutmayapti. «Tezkor o'yin»ni bosing: siz birinchi bo'lsangiz, boshqa o'yinchi kelishi bilan o'yin boshlanadi.": "Сейчас никто не ждёт. Нажмите «Быстрая игра»: если вы первый, партия начнётся, как только придёт другой игрок.",
+"Do'stingiz bilan o'ynash uchun xona oching: 4 belgili kod chiqadi, uni do'stingizga ayting. Tasodifiy o'yinchi bilan o'ynash uchun «Tezkor o'yin»ni bosing yoki ro'yxatdan tanlang. Chat yo'q: faqat shaxmat.": "Чтобы играть с другом, создайте комнату: появится код из 4 знаков, сообщите его другу. Чтобы сыграть со случайным игроком, нажмите «Быстрая игра» или выберите из списка. Чата нет: только шахматы.",
+"O'yinchi qidirilmoqda…": "Ищем игрока…",
+"Xonangiz ro'yxatda ko'rinyapti. Do'stingiz bo'lsa, shu kodni unga ham ayting.": "Ваша комната видна в списке. Если у вас есть друг, сообщите ему и этот код.",
+"Onlayn: ochiq xonalar": "Онлайн: открытые комнаты",
+"Onlayn shaxmat: ochiq o'yinchilar ro'yxati": "Онлайн-шахматы: список открытых игроков",
+"Ruxsat": "Разрешено",
+"Yopiq": "Закрыто"
 }; for (var k in d) R.ru[k] = d[k]; })();
 
 /* ru ovoz qatorlari (kalit bo'yicha) */
@@ -3550,7 +3580,21 @@ window.BB_HAS_AUDIO=true;
 "Xo'p!": "OK!",
 "katak": "square",
 "Bir yurishda mot": "Mate in one move",
-"Suvda yashaydi va quruqlikda yashaydi": "Live in water and on land"
+"Suvda yashaydi va quruqlikda yashaydi": "Live in water and on land",
+"Onlayn shaxmat": "Online chess",
+"Tezkor o'yin": "Quick game",
+"Ochiq xona (ro'yxatda ko'rinadi)": "Open room (shown in the list)",
+"Kutayotgan o'yinchilar": "Players waiting",
+"Begona o'yinchilar ro'yxatini ko'rish uchun ota-ona ruxsati kerak.": "A parent's permission is needed to see the list of other players.",
+"Ruxsat berish (ota-ona)": "Allow (parent)",
+"O'ynash": "Play",
+"Hozir hech kim kutmayapti. «Tezkor o'yin»ni bosing: siz birinchi bo'lsangiz, boshqa o'yinchi kelishi bilan o'yin boshlanadi.": "Nobody is waiting right now. Tap “Quick game”: if you are first, the game starts as soon as another player arrives.",
+"Do'stingiz bilan o'ynash uchun xona oching: 4 belgili kod chiqadi, uni do'stingizga ayting. Tasodifiy o'yinchi bilan o'ynash uchun «Tezkor o'yin»ni bosing yoki ro'yxatdan tanlang. Chat yo'q: faqat shaxmat.": "To play with a friend, create a room: a 4-character code appears, tell it to your friend. To play a random player, tap “Quick game” or pick one from the list. No chat: just chess.",
+"O'yinchi qidirilmoqda…": "Looking for a player…",
+"Xonangiz ro'yxatda ko'rinyapti. Do'stingiz bo'lsa, shu kodni unga ham ayting.": "Your room is shown in the list. If you have a friend, tell them this code too.",
+"Onlayn shaxmat: ochiq o'yinchilar ro'yxati": "Online chess: open players list",
+"Ruxsat": "Allowed",
+"Yopiq": "Closed"
 }; for (var k in d) R.en[k] = d[k]; })();
 
 /* en ovoz qatorlari (kalit bo'yicha) */
@@ -3879,7 +3923,7 @@ window.BB_HAS_AUDIO=true;
     age: store.get('age', 0),
     stars: store.get('stars', legacy),
     stats: store.get('stats', {}),
-    set: Object.assign({ voice: true, sfx: true, music: true, limit: 0, abc: 'new' }, store.get('set', {})),
+    set: Object.assign({ voice: true, sfx: true, music: true, limit: 0, abc: 'new', lobby: false }, store.get('set', {})),
     premium: !!store.get('prem', false),
     day: store.get('day', { d: today(), s: 0 }),
     paint: store.get('paint', {}),
@@ -4624,6 +4668,7 @@ window.BB_HAS_AUDIO=true;
       '<div class="set"><span>Til</span>' + seg('lang', S.lang || 'uz', BB.LANGS.map(function (l) { return [l.id, l.f + ' ' + l.n]; })) + '</div>' +
       '<div class="set"><span>Yosh</span>' + seg('age', S.age, [[3, '3–4'], [5, '5–6'], [7, '7']]) + '</div>' +
       (!S.lang || S.lang === 'uz' ? '<div class="set"><span>Alifbo (harflar)</span>' + seg('abc', S.set.abc, [['new', 'Yangi: Ğ Ö Ş Ç'], ['old', 'Eski: G‘ O‘ Sh Ch']]) + '</div>' : '') +
+      (!BB.play.on && BB.Net && BB.Net.ok ? '<div class="set"><span>Onlayn shaxmat: ochiq o‘yinchilar ro‘yxati</span>' + seg('lobby', S.set.lobby, [[true, 'Ruxsat'], [false, 'Yopiq']]) + '</div>' : '') +
       '<div class="set"><span>Ovozli ko‘rsatma</span>' + seg('voice', S.set.voice, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Musiqa</span>' + seg('music', S.set.music, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Tovush effektlari</span>' + seg('sfx', S.set.sfx, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
@@ -6884,29 +6929,81 @@ window.BB_HAS_AUDIO=true;
     }
 
     /* ---------- onlayn ---------- */
+    var lobTok = 0; // ro'yxatni yangilash sikli (menyu almashsa to'xtaydi)
+    function lobAllowed() { return S.set.lobby === true; }
+    function askLobby(then) { // begona o'yinchilar ro'yxati: ota-ona bir marta ruxsat beradi
+      BB.gate(function () { S.set.lobby = true; BB.save(); BB.Snd.sparkle(); then(); });
+    }
+    function rowHtml(r) {
+      return '<button class="lrow" data-c="' + esc(r.code) + '"><span class="emo av">' + esc(r.av || '🙂') + '</span><b>' + esc(r.n || '?') + '</b>' + (r.pr ? '<i class="lpr">' + emo('💎') + '</i>' : '') +
+        '<span class="lgo">' + emo('▶️') + ' O‘ynash</span></button>';
+    }
+    function lobbyBox() {
+      if (!lobAllowed()) return '<div class="lobby"><div class="lbh">' + emo('👥') + ' Kutayotgan o‘yinchilar</div><div class="lbl"><div class="lbmsg">' + emo('🔒') + ' Begona o‘yinchilar ro‘yxatini ko‘rish uchun ota-ona ruxsati kerak.</div><button class="btn g" data-a="allow">' + emo('🔑') + ' Ruxsat berish (ota-ona)</button></div></div>';
+      return '<div class="lobby"><div class="lbh">' + emo('👥') + ' Kutayotgan o‘yinchilar</div><div class="lbl"><div class="lbmsg">…</div></div></div>';
+    }
+    function lobbyLoop(tok) {
+      if (tok !== lobTok || !ctx.alive() || !lobAllowed()) return;
+      var id = BB.ident(), box = $('.lbl');
+      BB.Net.req('GET', '/api/lobby?uid=' + id.uid + '&tok=' + id.tok).then(function (j) {
+        if (tok !== lobTok) return;
+        box = $('.lbl'); if (!box || !j.ok) return;
+        box.innerHTML = (j.list && j.list.length) ? j.list.map(rowHtml).join('') :
+          '<div class="lbmsg">Hozir hech kim kutmayapti. «Tezkor o‘yin»ni bosing: siz birinchi bo‘lsangiz, boshqa o‘yinchi kelishi bilan o‘yin boshlanadi.</div>';
+      }).catch(function (e) { nerr(e); }).then(function () { if (tok === lobTok) ctx.after(4000, function () { lobbyLoop(tok); }); });
+    }
     function onlineMenu() {
-      var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>' + emo('🌐') + ' Do‘st bilan onlayn</h3>' +
-        (BB.Net.ok ? '<div class="onlb"><button class="btn v" data-a="new">' + emo('🎲') + ' Xona ochish</button>' +
+      var tok = ++lobTok;
+      var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>' + emo('🌐') + ' Onlayn shaxmat</h3>' +
+        (BB.Net.ok ? '<div class="onlb"><button class="btn y" data-a="quick">' + emo('⚡') + ' Tezkor o‘yin</button>' +
+          lobbyBox() +
+          '<button class="btn v" data-a="new">' + emo('🎲') + ' Xona ochish</button>' +
+          '<label class="pubsw"><input type="checkbox" id="pubc"> ' + emo('🌍') + ' Ochiq xona (ro‘yxatda ko‘rinadi)</label>' +
           '<div class="joinrow"><input id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="KOD"><button class="btn" data-a="join">' + emo('🔑') + ' Kirish</button></div></div>' +
-          '<p class="small">Xona ochsang, 4 belgili kod chiqadi. Uni do‘stingga ayt — u kodni kiritadi, o‘yin boshlanadi. Chat yo‘q: faqat shaxmat.</p>'
+          '<p class="small">Do‘stingiz bilan o‘ynash uchun xona oching: 4 belgili kod chiqadi, uni do‘stingizga ayting. Tasodifiy o‘yinchi bilan o‘ynash uchun «Tezkor o‘yin»ni bosing yoki ro‘yxatdan tanlang. Chat yo‘q: faqat shaxmat.</p>'
           : '<div class="soon"><div class="emo">🛠️</div><b>Onlayn shaxmat tez orada ochiladi!</b><p>Hozircha «Do‘st bilan» rejimida bir telefonda navbatma-navbat o‘ynang.</p></div>') + '</div>');
       ctx.say('p_onlayn');
+      if (BB.Net.ok && lobAllowed()) lobbyLoop(tok);
       st.onclick = function (e) {
+        var row = e.target.closest('[data-c]');
+        if (row) { BB.Snd.tap(); join(row.dataset.c); return; }
         var b = e.target.closest('[data-a]'); if (!b) return; BB.Snd.tap();
-        if (b.dataset.a === 'new') { if (needPrem()) return; create(); }
-        else if (b.dataset.a === 'join') { var c = ($('#jc', st).value || '').toUpperCase().trim(); if (c.length === 4) join(c); else { BB.Snd.bad(); $('#jc', st).focus(); } }
+        var a = b.dataset.a;
+        if (a === 'allow') askLobby(onlineMenu);
+        else if (a === 'quick') { if (!lobAllowed()) { askLobby(quick); return; } quick(); }
+        else if (a === 'new') {
+          var pubOn = !!($('#pubc', st) && $('#pubc', st).checked);
+          if (needPrem()) return;
+          if (pubOn && !lobAllowed()) { askLobby(function () { create(true); }); return; }
+          create(pubOn);
+        }
+        else if (a === 'join') { var c = ($('#jc', st).value || '').toUpperCase().trim(); if (c.length === 4) join(c); else { BB.Snd.bad(); $('#jc', st).focus(); } }
       };
     }
-    function create() {
-      var id = BB.ident();
-      BB.Net.req('POST', '/api/room', { uid: id.uid, tok: id.tok, name: id.name, av: id.av, prem: id.prem }).then(function (j) {
+    function quick() {
+      var id = BB.ident(), canMake = !BB.locked(def);
+      BB.Net.req('POST', '/api/lobby/quick', { uid: id.uid, tok: id.tok, name: id.name, av: id.av, prem: id.prem, mk: canMake ? 1 : 0 }).then(function (j) {
         if (!j.ok) return err();
-        waiting(j.code);
+        if (j.none) { // kutayotgan o'yinchi yo'q, xona ochish esa Premium'da
+          if (needPrem()) return;
+          return;
+        }
+        if (j.you === 'b') { enter(j.code, j.you); return; }
+        waiting(j.code, true);
+      }).catch(err);
+    }
+    function create(pub) {
+      var id = BB.ident();
+      BB.Net.req('POST', '/api/room', { uid: id.uid, tok: id.tok, name: id.name, av: id.av, prem: id.prem, pub: pub ? 1 : 0 }).then(function (j) {
+        if (!j.ok) return err();
+        waiting(j.code, !!pub);
       }).catch(err);
     }
     function err() { BB.Snd.bad(); var el = $('.onl .small') || $('.onl'); if (el) el.insertAdjacentHTML('beforeend', '<p class="small" style="color:#c62828">Ulanib bo‘lmadi. Internetni tekshiring.</p>'); }
-    function waiting(code) {
-      var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>Do‘stingga kodni ayt:</h3><div class="rcode">' + code.split('').map(function (c) { return '<b>' + c + '</b>'; }).join('') + '</div>' +
+    function waiting(code, pub) {
+      lobTok++;
+      var st = ctx.html('<div class="onl">' + A.owl('live') + '<h3>' + (pub ? 'O‘yinchi qidirilmoqda…' : 'Do‘stingga kodni ayt:') + '</h3><div class="rcode">' + code.split('').map(function (c) { return '<b>' + c + '</b>'; }).join('') + '</div>' +
+        (pub ? '<p class="small">' + emo('🌍') + ' Xonangiz ro‘yxatda ko‘rinyapti. Do‘stingiz bo‘lsa, shu kodni unga ham ayting.</p>' : '') +
         '<div class="waitdots"><i></i><i></i><i></i></div><div class="btns"><button class="btn" data-a="share">' + emo('📤') + ' Ulashish</button><button class="btn g" data-a="x">Bekor</button></div></div>');
       ctx.say('p_kut');
       var alive = true; ctx.onExit(function () { alive = false; });
@@ -6916,22 +7013,27 @@ window.BB_HAS_AUDIO=true;
         BB.Net.req('GET', '/api/room/' + code + '?uid=' + id.uid + '&tok=' + id.tok + '&n=0').then(function (j) {
           if (!alive) return;
           if (j.ok && j.opp) { start({ mode: 'net', code: code, you: 'w', opp: j.opp }); return; }
+          if (j.ok === false && j.err === 'yoq') { alive = false; onlineMenu(); return; }
           ctx.after(1500, poll);
         }).catch(function (e) { nerr(e); ctx.after(2500, poll); });
       }
       ctx.after(800, poll);
       st.onclick = function (e) {
         var b = e.target.closest('[data-a]'); if (!b) return;
-        if (b.dataset.a === 'x') { alive = false; onlineMenu(); return; }
+        if (b.dataset.a === 'x') { alive = false; var id0 = BB.ident(); BB.Net.req('POST', '/api/room/' + code + '/close', { uid: id0.uid, tok: id0.tok }).catch(function () { }); onlineMenu(); return; }
         var txt = BB.pick({ uz: 'Shaxmat o‘ynaymiz! Bilim O‘yini ilovasida kod: ', ru: 'Сыграем в шахматы! Код в приложении «Bilim O‘yini»: ', en: 'Let’s play chess! Code in the Bilim O‘yini app: ' }) + code;
         if (navigator.share) navigator.share({ text: txt }).catch(function () { }); else if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () { });
       };
+    }
+    function enter(code, you) { // raqib allaqachon kutayotgan xonaga kirdik: o'yinni boshlaymiz
+      var id = BB.ident();
+      BB.Net.req('GET', '/api/room/' + code + '?uid=' + id.uid + '&tok=' + id.tok + '&n=0').then(function (r) { lobTok++; start({ mode: 'net', code: code, you: you, opp: r.opp, resumeMoves: r.moves || [] }); }).catch(err);
     }
     function join(code) {
       var id = BB.ident();
       BB.Net.req('POST', '/api/room/join', { uid: id.uid, tok: id.tok, name: id.name, av: id.av, prem: id.prem, code: code }).then(function (j) {
         if (!j.ok) { BB.Snd.bad(); var el = $('.onl'); if (el) el.insertAdjacentHTML('beforeend', '<p class="small" style="color:#c62828">' + (j.err === 'yoq' ? 'Bunday xona topilmadi.' : j.err === 'band' ? 'Bu xona band.' : 'Xatolik.') + '</p>'); return; }
-        BB.Net.req('GET', '/api/room/' + code + '?uid=' + id.uid + '&tok=' + id.tok + '&n=0').then(function (r) { start({ mode: 'net', code: code, you: j.you, opp: r.opp, resumeMoves: r.moves || [] }); });
+        enter(code, j.you);
       }).catch(err);
     }
 
