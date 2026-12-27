@@ -1,0 +1,20 @@
+name: winrelease
+on:
+  push:
+    branches: [tmp-winrelease]
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          cat winparts/part-* > BilimOyini-Windows.zip
+          echo "3fc4f483cd30ba7b6b44b197f7c95e8dd3a2c5a95d926718fd4dde16188af6aa  BilimOyini-Windows.zip" | sha256sum -c -
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v3.0 BilimOyini-Windows.zip --repo "$GITHUB_REPOSITORY" --target main --title "Bilim O'yini 3.0 (Windows)" --notes "Windows versiyasi. Arxivni oching va BilimOyini papkasidagi BilimOyini.exe ni ishga tushiring."
