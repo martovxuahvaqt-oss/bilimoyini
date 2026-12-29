@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim O‘yini — 3–7 yoshli bolalar uchun o‘zbekcha o‘yin-dars</title>
-<meta name="description" content="Bilimdon bilan o‘zbek tilida matematika, alifbo, shakllar, ranglar, ertaklar, davlatlar, shaxmat, shashka va tillar. Reklamasiz, obunasiz. Matematika bepul, to‘liq to‘plam — 100 000 so‘m, bir marta.">
+<meta name="description" content="Bilimdon bilan o‘zbek tilida matematika, alifbo, shakllar, ranglar, ertaklar, davlatlar, shaxmat, shashka va tillar. O‘rnatish shart emas: telefonda shu saytning o‘zida ochiladi. Reklamasiz, matematika bepul.">
 <meta name="theme-color" content="#5a3be0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bilim O‘yini — 3–7 yoshli bolalar uchun">
-<meta property="og:description" content="O‘zbek tilida o‘ynab o‘rganish. Matematika bepul. Reklamasiz, obunasiz.">
-<meta property="og:image" content="img/poster.jpg">
+<meta property="og:description" content="Telefonda o‘rnatmasdan, shu yerning o‘zida o‘ynang. O‘zbekcha ovozli, reklamasiz, matematika bepul.">
+<meta property="og:url" content="https://martovxuahvaqt-oss.github.io/bilimoyini/">
+<meta property="og:image" content="https://martovxuahvaqt-oss.github.io/bilimoyini/img/poster.jpg">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <!-- META PIXEL / boshqa reklama kodi bo‘lsa, shu yerga qo‘ying -->
@@ -165,6 +166,12 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 .maker p{color:var(--mut);font-size:17px;font-weight:700;margin:0 0 12px}
 .maker p b{color:var(--ink)}
 @media (max-width:820px){.safe{grid-template-columns:1fr}.box{padding:22px 18px}.maker{flex-direction:column;gap:14px}.maker .av{width:72px;height:72px;font-size:34px}}
+.btn.big{font-size:24px;padding:18px 34px}
+.hero .nodl{font-size:17px;margin:0;font-weight:800;color:#ffeaa3;opacity:1;order:3;flex:1 0 100%;line-height:1.35}
+.plat details+details{margin-top:6px}
+.box.in{box-shadow:none;padding:6px 0 4px;margin:0;background:none}
+@media (min-width:821px){.plats{grid-template-columns:repeat(3,1fr);align-items:start}}
+@media (max-width:820px){.hero .phone{margin-top:26px}.hero .nodl{order:0;text-align:center;margin:2px 0 4px}.hero .btn.w{font-size:18px;min-height:50px;padding:12px 18px}}
 </style>
 </head>
 <body>
@@ -173,7 +180,7 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="img/icon-192.png" alt="">Bilim O‘yini</a>
-  <a class="btn y" href="#yuklash">Yuklab olish</a>
+  <a class="btn y" data-go href="oyin/">O‘ynash</a>
 </div></header>
 
 <main>
@@ -183,13 +190,14 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
     <h1>Farzandingiz telefonda <em>o‘ynab o‘rgansin</em></h1>
     <p>Bilimdon bilan matematika, alifbo, shakllar, ranglar, ertaklar, davlatlar, shaxmat, shashka va xorijiy tillar. Reklamasiz va obunasiz.</p>
     <div class="cta">
-      <a class="btn y" href="#yuklash">Bepul sinab ko‘rish</a>
+      <a class="btn y big" data-go href="oyin/">▶ Hozir o‘ynash</a>
+      <p class="nodl">O‘rnatish shart emas: shu yerda ochiladi, telefonda ilovadagidek ishlaydi.</p>
       <a class="btn w" href="#narx">To‘liq to‘plam — 100 000 so‘m</a>
     </div>
-    <div class="ticks"><span>Matematika bepul</span><span>Bir martalik to‘lov</span><span>Android · iPhone · Windows</span></div>
+    <div class="ticks"><span>Matematika bepul</span><span>Bir martalik to‘lov</span><span>Android · iPhone · kompyuter</span></div>
   </div>
   <div class="phone">
-    <video id="vid" src="video/reklama.mp4" poster="img/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <video id="vid" src="video/reklama.mp4" poster="img/poster.jpg" muted loop playsinline preload="none"></video>
     <button class="snd" id="snd" type="button">🔊 Ovoz bilan</button>
   </div>
 </div></section>
@@ -234,7 +242,7 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 
   <div class="grp">
     <h3>Bepul: 9 ta bo‘lim</h3>
-    <p>Yuklab olishingiz bilan ochiq va to‘liq ishlaydi.</p>
+    <p>Ochishingiz bilan to‘liq ishlaydi.</p>
     <div class="chips">
       <span class="chip">➕ Matematika</span><span class="chip">📐 Geometriya</span><span class="chip">🎨 Ranglar</span><span class="chip">🔷 Shakllar</span><span class="chip">🔢 Sanoq</span><span class="chip">🔤 Alifbo</span><span class="chip">🃏 Juftini top</span><span class="chip">🦁 Hayvonlar</span><span class="chip">🎹 Musiqa</span>
     </div>
@@ -265,37 +273,43 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 </div></section>
 
 <section class="dl" id="yuklash"><div class="wrap">
-  <h2>Yuklab olish — bepul</h2>
-  <p class="lead">Qurilmangizni tanlang. O‘rnatish bir necha daqiqa oladi, qadamlar pastda.</p>
+  <h2>O‘rnatmasdan o‘ynang</h2>
+  <p class="lead">Bitta tugmani bosasiz, o‘yin shu yerning o‘zida ochiladi. Xohlasangiz, belgisini bosh ekranga qo‘yib olasiz.</p>
   <div class="plats">
 
     <div class="plat" id="p-android">
       <span class="tag">Sizning qurilmangiz</span>
-      <h3>📱 Android telefon</h3>
-      <div class="sub">APK fayl · taxminan 45 MB</div>
-      <a class="btn y" id="dl-apk" href="BilimOyini.apk" download>Android uchun yuklab olish</a>
-      <p class="note" style="text-align:center">APK fayldan qo‘rqyapsizmi? <a href="#xavfsiz" style="color:var(--p)">Ilova xavfsizmi? Mana tushuntirish</a></p>
-      <details><summary>O‘rnatish qadamlari</summary>
+      <h3>📱 Android</h3>
+      <div class="sub">To‘liq ekranda, ilovadagidek</div>
+      <a class="btn y" data-go href="oyin/">▶ Hozir o‘ynash</a>
+      <details><summary>Bosh ekranga qo‘shish</summary>
         <ol class="steps">
-          <li>«Yuklab olish» tugmasini bosing. Brauzer «fayl zararli bo‘lishi mumkin» desa, «Baribir saqlash» ni tanlang.</li>
+          <li>«Hozir o‘ynash» ni bosing, o‘yin brauzerda ochiladi.</li>
+          <li>Birinchi ekranning pastidagi «Bosh ekranga qo‘shish» tugmasini bosing. Tugma chiqmasa, brauzerning ⋮ menyusidan «Bosh ekranga qo‘shish» ni tanlang.</li>
+          <li>Bilim O‘yini belgisi bosh ekranda paydo bo‘ladi. Keyin faqat shu belgini bosasiz.</li>
+        </ol>
+      </details>
+      <details><summary>Baribir APK fayl kerakmi?</summary>
+        <a class="btn g" id="dl-apk" href="BilimOyini.apk" download style="margin:14px 0 4px">APK yuklab olish (45 MB)</a>
+        <ol class="steps">
+          <li>Brauzer «fayl zararli bo‘lishi mumkin» desa, «Baribir saqlash» ni tanlang.</li>
           <li>Yuklangan <b>BilimOyini.apk</b> faylini oching.</li>
           <li>Telefon «Noma’lum manbalardan o‘rnatish»ga ruxsat so‘rasa, «Sozlamalar»ni bosib ruxsat bering (bir marta).</li>
           <li>«O‘rnatish» ni bosing. Google Play Protect so‘rasa, «Baribir o‘rnatish» ni tanlang.</li>
-          <li>«Ochish» ni bosing. Tayyor!</li>
         </ol>
-        <p class="note">Ilova hali Google Play’da yo‘q, shuning uchun u shu usulda o‘rnatiladi. Fayl bizning kalitimiz bilan imzolangan.</p>
+        <p class="note">Bunday ogohlantirishlar Google Play’dan tashqaridagi har qanday ilovada chiqadi. <a href="#xavfsiz" style="color:var(--p)">Batafsil</a></p>
       </details>
     </div>
 
     <div class="plat" id="p-ios">
       <span class="tag">Sizning qurilmangiz</span>
       <h3>🍎 iPhone va iPad</h3>
-      <div class="sub">Brauzer orqali · o‘rnatish shart emas</div>
-      <a class="btn y" id="dl-pwa-ios" href="oyin/">Hozir ochish</a>
+      <div class="sub">Safari’da ochiladi</div>
+      <a class="btn y" data-go href="oyin/">▶ Hozir o‘ynash</a>
       <details><summary>Bosh ekranga qo‘shish</summary>
         <ol class="steps">
-          <li>Bu sahifani <b>Safari</b> brauzerida oching.</li>
-          <li>Pastdagi «Ulashish» tugmasini (strelkali kvadrat) bosing.</li>
+          <li>O‘yinni <b>Safari</b> brauzerida oching.</li>
+          <li>«Ulashish» tugmasini (strelkali kvadrat) bosing.</li>
           <li>«Bosh ekranga qo‘shish» ni tanlang va «Qo‘shish» ni bosing.</li>
           <li>Ekranda Bilim O‘yini belgisi paydo bo‘ladi. Undan ilova kabi ochiladi.</li>
         </ol>
@@ -304,28 +318,15 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 
     <div class="plat" id="p-win">
       <span class="tag">Sizning qurilmangiz</span>
-      <h3>💻 Kompyuter (Windows)</h3>
-      <div class="sub">ZIP arxiv · taxminan 190 MB</div>
-      <a class="btn y" id="dl-win" href="BilimOyini-Windows.zip" download>Windows uchun yuklab olish</a>
-      <details><summary>O‘rnatish qadamlari</summary>
+      <h3>💻 Kompyuter</h3>
+      <div class="sub">Har qanday brauzerda</div>
+      <a class="btn y" data-go href="oyin/">▶ Hozir o‘ynash</a>
+      <details><summary>Windows ilovasi kerakmi?</summary>
+        <a class="btn g" id="dl-win" href="BilimOyini-Windows.zip" download style="margin:14px 0 4px">Windows uchun (190 MB)</a>
         <ol class="steps">
           <li>Yuklangan <b>BilimOyini-Windows.zip</b> ustida o‘ng tugmani bosing va «Hammasini chiqarib olish» ni tanlang.</li>
           <li>Chiqarilgan papkani oching va <b>BilimOyini</b> (.exe) faylini ikki marta bosing.</li>
           <li>Windows «kompyuteringizni himoya qildi» desa, «Qo‘shimcha ma’lumot» → «Baribir ishga tushirish» ni bosing.</li>
-        </ol>
-        <p class="note">O‘rnatish talab qilinmaydi. Papkani istalgan joyga ko‘chirib, ish stolida belgi yaratish mumkin.</p>
-      </details>
-    </div>
-
-    <div class="plat" id="p-web">
-      <span class="tag">Sizning qurilmangiz</span>
-      <h3>🌐 Brauzerda</h3>
-      <div class="sub">Har qanday qurilmada · yuklab olish shart emas</div>
-      <a class="btn g" id="dl-pwa" href="oyin/">Brauzerda ochish</a>
-      <details><summary>Android’da bosh ekranga qo‘shish</summary>
-        <ol class="steps">
-          <li>Chrome’da «Brauzerda ochish» tugmasini bosing.</li>
-          <li>Yuqoridagi ⋮ menyuni oching va «Bosh ekranga qo‘shish» yoki «Ilovani o‘rnatish» ni tanlang.</li>
         </ol>
       </details>
     </div>
@@ -334,10 +335,10 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 </div></section>
 
 <section id="xavfsiz" style="padding-top:20px"><div class="wrap">
-  <h2>APK fayldan qo‘rqmang</h2>
-  <p class="lead">Android’da ilovalar odatda Google Play orqali o‘rnatiladi. Bilim O‘yini hozircha Google Play’da yo‘q, shuning uchun u shu saytdan APK fayl bo‘lib yuklanadi. APK — Android ilovasining oddiy o‘rnatish fayli, kompyuterdagi .exe ga o‘xshaydi.</p>
+  <h2>Bolangiz uchun xavfsizmi?</h2>
+  <p class="lead">Saytda o‘ynalganda telefonga hech narsa o‘rnatilmaydi va hech qanday ruxsat so‘ralmaydi.</p>
   <div class="safe">
-    <div class="card"><div class="ic">🔑</div><h3>Faqat 2 ta ruxsat</h3><p>Internet va tarmoq holati. Ular onlayn shaxmat va shashka, reyting va Premium kodni tekshirish uchun kerak.</p></div>
+    <div class="card"><div class="ic">🔑</div><h3>Ruxsat so‘ramaydi</h3><p>Saytdagi o‘yin hech narsaga ruxsat so‘ramaydi. APK faylda ham faqat 2 ta ruxsat bor: internet va tarmoq holati.</p></div>
     <div class="card"><div class="ic">🚫</div><h3>Nimalarga kirmaydi</h3><p>Kamera, mikrofon, kontaktlar, SMS, joylashuv, fotosuratlar va telefondagi fayllar uchun ruxsat so‘ralmaydi.</p></div>
     <div class="card"><div class="ic">📵</div><h3>Reklama va kuzatuv yo‘q</h3><p>Ilovada reklama ham, statistika yig‘adigan uchinchi tomon kutubxonalari ham yo‘q.</p></div>
     <div class="card"><div class="ic">🏠</div><h3>Bola ma’lumoti telefonda</h3><p>Yulduzlar, stikerlar va bola ismi telefon xotirasida qoladi. Serverga faqat ota-ona reytingga qo‘shilsa yoki onlayn shaxmat, shashka o‘ynalsa, ism (taxallus bo‘lishi mumkin) va ballar yuboriladi. <a href="maxfiylik.html" style="color:var(--p)">Maxfiylik siyosati</a></p></div>
@@ -345,24 +346,18 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
     <div class="card"><div class="ic">💳</div><h3>Karta ma’lumoti so‘ralmaydi</h3><p>To‘lov Click orqali, ilova va saytdan tashqarida amalga oshadi. Biz bank kartasi ma’lumotlarini ko‘rmaymiz.</p></div>
   </div>
 
-  <div class="box">
-    <h3>Telefon ogohlantirsa, nima qilish kerak?</h3>
+  <div class="faq" style="margin-top:22px">
+    <details><summary>APK o‘rnatayotganda telefon ogohlantirsa</summary>
+      <div class="box in">
     <p>Bu ogohlantirishlar ilovaning o‘zi haqida emas, u qayerdan kelgani haqida. Google Play’dan tashqarida o‘rnatiladigan har qanday ilovada chiqadi. Yozuvlar telefon modeliga qarab biroz farq qilishi mumkin.</p>
     <dl>
       <div><dt>1. Brauzer: «fayl zarar yetkazishi mumkin»</dt><dd>«Baribir saqlash» yoki «Saqlab qolish» ni tanlang. Yuklanayotgan fayl nomi <b>BilimOyini.apk</b> bo‘lishi kerak.</dd></div>
       <div><dt>2. Telefon: «noma’lum manbalardan o‘rnatish taqiqlangan»</dt><dd>«Sozlamalar» ni bosib, brauzeringizga (masalan Chrome) bir marta ruxsat bering. O‘rnatib bo‘lgach, ruxsatni qaytarib o‘chirib qo‘yishingiz mumkin.</dd></div>
       <div><dt>3. Google Play Protect: «noma’lum ishlab chiqaruvchi»</dt><dd>«Batafsil» ni bosing, so‘ng «Baribir o‘rnatish» ni tanlang. Play Protect Google Play’da bo‘lmagan ilovalar uchun shunday so‘rashi mumkin.</dd></div>
     </dl>
-  </div>
-
-  <div class="box mid">
-    <h3>APK o‘rnatishni xohlamasangiz</h3>
-    <p>Aynan shu o‘yinni brauzerda, hech narsa o‘rnatmasdan ochib ko‘rishingiz mumkin. Telefon, planshet va kompyuterda ishlaydi.</p>
-    <a class="btn g" id="dl-pwa2" href="oyin/">Brauzerda ochish</a>
-  </div>
-
-  <div class="faq" style="margin-top:18px">
-    <details><summary>Faylni o‘zingiz tekshiring (texnik ma’lumot)</summary>
+      </div>
+    </details>
+    <details><summary>APK faylni o‘zingiz tekshiring (texnik ma’lumot)</summary>
       <p>Quyidagilar saytdan yuklanadigan <b>BilimOyini.apk</b> fayliga tegishli.</p>
       <ul class="spec">
         <li>Paket nomi: <b>uz.bilimoyini.app</b></li>
@@ -411,7 +406,7 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
         <li>3 ta ertak</li>
         <li>Ota-onalar bo‘limi</li>
       </ul>
-      <a class="btn g" href="#yuklash">Yuklab olish</a>
+      <a class="btn g" data-go href="oyin/">Hozir o‘ynash</a>
     </div>
     <div class="pc pro">
       <span class="badge">Bir marta to‘lov</span>
@@ -450,22 +445,24 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
   <h2>Ko‘p so‘raladigan savollar</h2>
   <p class="lead">Javob topolmasangiz, botga yozing.</p>
   <div class="faq">
-    <details><summary>Ilova bepulmi?</summary><p>Yuklab olish va asosiy bo‘limlar bepul. Matematika to‘liq bepul. Qo‘shimcha bo‘limlar, 30 ta ertak, shaxmat darslari, davlatlar va sertifikatlar Premium to‘plamda: 100 000 so‘m, bir marta.</p></details>
+    <details><summary>Telefonga o‘rnatish kerakmi?</summary><p>Yo‘q. «Hozir o‘ynash» ni bossangiz, o‘yin brauzerda ochiladi va ilovadagidek ishlaydi. Xohlasangiz, belgisini bosh ekranga qo‘yib olasiz.</p></details>
+    <details><summary>Yutuqlar saqlanadimi?</summary><p>Ha, telefoningizdagi brauzerda saqlanadi. Shuning uchun o‘yinni har safar bir xil brauzerda yoki bosh ekrandagi belgidan oching. Brauzer ma’lumotlarini tozalasangiz, yutuqlar ham o‘chadi.</p></details>
+    <details><summary>Ilova bepulmi?</summary><p>O‘ynash va asosiy bo‘limlar bepul. Matematika to‘liq bepul. Qo‘shimcha bo‘limlar, 30 ta ertak, shaxmat darslari, davlatlar va sertifikatlar Premium to‘plamda: 100 000 so‘m, bir marta.</p></details>
     <details><summary>Oylik yoki yillik to‘lov bormi?</summary><p>Yo‘q. To‘lov bir marta. Obuna ham, reklama ham yo‘q.</p></details>
     <details><summary>Yoqmasa, pulni qaytarasizmi?</summary><p>Ha. Sotib olgan kuningizdan boshlab 7 kun ichida pulingizni qaytaramiz, sabab ko‘rsatish shart emas. Telegram-botga yozing. Batafsil: <a href="shartlar.html" style="color:var(--p)">foydalanish shartlari</a>.</p></details>
     <details><summary>Kod nechta qurilmada ishlaydi?</summary><p>Bitta kod 3 tagacha qurilmada ishlaydi, masalan telefon, planshet va kompyuterda.</p></details>
-    <details><summary>Internet kerakmi?</summary><p>O‘yinlarning ko‘pchiligi internetsiz ishlaydi. Onlayn shaxmat, onlayn shashka va reytingga qo‘shilish uchun internet kerak.</p></details>
+    <details><summary>Internet kerakmi?</summary><p>Birinchi ochishda kerak. O‘ynalgan bo‘limlar keyin internetsiz ham ochiladi. Hammasini oldindan saqlash uchun Ota-onalar bo‘limida «Yuklab olish» ni bosing (47 MB, Wi-Fi’da qulay). Onlayn shaxmat, shashka va reyting uchun internet kerak.</p></details>
     <details><summary>To‘lov qildim, kod kelmadi</summary><p>Chekni botga yuborganingizdan keyin kod to‘lov tasdiqlangach keladi. Kechiksa botga yozing. Oldingi kodni qayta olish uchun botga <b>/kod</b> deb yuboring.</p></details>
     <details><summary>Qaysi yoshdagi bolalar uchun?</summary><p>3–7 yosh. Ilovada uch guruh bor: 3–4, 5–6 va 7 yosh.</p></details>
     <details><summary>Bolamning ma’lumotlari xavfsizmi?</summary><p>Ilova bolalardan telefon raqami, joylashuv yoki rasm so‘ramaydi. Yutuqlar faqat qurilmaning o‘zida saqlanadi. Batafsil: <a href="maxfiylik.html" style="color:var(--p)">maxfiylik siyosati</a>.</p></details>
-    <details><summary>Google Play yoki App Store’da bormi?</summary><p>Hozircha yo‘q. Android’da APK fayl orqali, iPhone va kompyuterda brauzer yoki Windows ilovasi orqali o‘rnatiladi.</p></details>
+    <details><summary>Google Play yoki App Store’da bormi?</summary><p>Google Play’da hozir sinovdan o‘tmoqda, hali hammaga ochilmagan. Kutish shart emas: Android, iPhone va kompyuterda shu saytning o‘zida o‘ynasa bo‘ladi.</p></details>
   </div>
 </div></section>
 
 <section class="final"><div class="wrap">
   <h2>Farzandingiz bugunoq boshlasin</h2>
-  <p>Yuklab olish bepul. Matematika to‘liq ochiq.</p>
-  <a class="btn y" href="#yuklash">Yuklab olish</a>
+  <p>Boshlash bepul. Matematika to‘liq ochiq.</p>
+  <a class="btn y" data-go href="oyin/">▶ Hozir o‘ynash</a>
 </div></section>
 </main>
 
@@ -479,16 +476,33 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
 (function(){
   var C = window.BB_SITE || {};
   function set(id, href){ var e=document.getElementById(id); if(e && href) e.href=href; }
-  set('dl-apk', C.apk); set('dl-win', C.win); set('dl-pwa', C.pwa); set('dl-pwa-ios', C.pwa); set('dl-pwa2', C.pwa);
+  set('dl-apk', C.apk); set('dl-win', C.win);
   set('buy1', C.bot); set('buy2', C.bot); set('foot-bot', C.bot); set('cr-bot', C.bot);
   // qurilmani aniqlash
-  var ua = navigator.userAgent || '', id = 'p-web';
-  if (/android/i.test(ua)) id = 'p-android';
+  var ua = navigator.userAgent || '', android = /android/i.test(ua), id = 'p-win';
+  if (android) id = 'p-android';
   else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) id = 'p-ios';
-  else if (/windows/i.test(ua)) id = 'p-win';
-  // Instagram / Facebook ichki brauzeri: fayl yuklash ishlamasligi mumkin
-  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) {
-    var bn = document.getElementById('iab'); bn.style.display = 'block';
+  var el = document.getElementById(id);
+  if (el) { el.classList.add('rec'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+  // «Hozir o‘ynash». Instagram/Facebook ichida (Android) o‘yin Chrome’da ochiladi: u yerda to‘liq ekran va bosh ekranga qo‘shish ishlaydi.
+  // Chrome ochilmasa yoki ikkinchi marta bosilsa, o‘yin shu yerning o‘zida ochiladi.
+  var insta = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua), sinaldi = false;
+  try { sinaldi = sessionStorage.getItem('bbI') === '1'; } catch(e){}
+  [].forEach.call(document.querySelectorAll('[data-go]'), function(a){
+    if (C.pwa) a.href = C.pwa;
+    if (!insta || !android) return;
+    a.addEventListener('click', function(e){
+      if (sinaldi) return;
+      e.preventDefault(); sinaldi = true; try { sessionStorage.setItem('bbI','1'); } catch(x){}
+      var u = new URL(a.href), t = setTimeout(function(){ if (!document.hidden) location.href = u.href; }, 1600);
+      document.addEventListener('visibilitychange', function(){ if (document.hidden) clearTimeout(t); });
+      location.href = 'intent://' + u.host + u.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
+    });
+  });
+  // ilova ichidagi brauzerda APK/ZIP yuklanmasligi mumkin: shuni bosganda tushuntiramiz
+  if (insta) {
+    var bn = document.getElementById('iab');
+    ['dl-apk','dl-win'].forEach(function(k){ document.getElementById(k).addEventListener('click', function(){ bn.style.display = 'block'; }); });
     document.getElementById('iab-copy').addEventListener('click', function(){
       var t = location.href.split('#')[0], me = this;
       function ok(){ me.textContent = 'Nusxalandi ✓'; }
@@ -496,10 +510,11 @@ code.hash{display:block;word-break:break-all;background:#f1edff;border-radius:12
       catch(e){ prompt('Havolani nusxalang:', t); }
     });
   }
-  var el = document.getElementById(id);
-  if (el) { el.classList.add('rec'); var d = el.querySelector('details'); var wrap = el.parentNode; if (window.innerWidth < 860) wrap.insertBefore(el, wrap.firstChild); else wrap.insertBefore(el, wrap.firstChild); }
   // video ovozi
   var v = document.getElementById('vid'), b = document.getElementById('snd');
+  // video faqat ko‘ringanda yuklanadi va o‘ynaydi (mobil internet tejaladi)
+  function pl(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) pl(); else v.pause(); }); }, {threshold:.35}).observe(v); else pl();
   b.addEventListener('click', function(){ v.muted = !v.muted; if(!v.muted){ v.currentTime = 0; v.play(); } b.textContent = v.muted ? '🔊 Ovoz bilan' : '🔇 Ovozsiz'; });
 })();
 </script>

@@ -982,6 +982,27 @@ html[lang="ru"] .mode button{font-size:19px;padding-left:8px;padding-right:8px;o
 @media (max-height:720px) and (orientation:portrait){.vis:not(.fl)+.choices[style*="--n:5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.vis:not(.fl)+.choices .ch:not(.thin):not(.tx):not(.fl){min-height:min(27vw,104px)}}
 .flag.lf{display:inline-block;width:1.3em;height:auto;aspect-ratio:4/3;border-radius:.16em;vertical-align:-.14em;box-shadow:0 0 0 1px rgba(45,34,80,.12);margin:0}
 
+/* ---- «Uyda o'ynaymiz» (ota-onalar bo'limi) ---- */
+.uyc{border:3px solid #ffe08a;background:linear-gradient(180deg,#fffaf0,#fff 45%)}
+.uyw .emo{flex:none}.uyb .btn{flex:1 1 auto;justify-content:center;text-align:center}.uyw{display:flex;gap:8px;align-items:flex-start;background:#e9f8ee;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:1.4;color:#1f6b3a;font-weight:700}
+.uyt{display:flex;gap:12px;align-items:center;margin:12px 0 4px}
+.uyi{flex:none;width:58px;height:58px;border-radius:18px;background:#fff3cf;display:flex;align-items:center;justify-content:center;font-size:34px}
+.uyt b{display:block;font-size:20px;font-weight:900;line-height:1.2;color:var(--ink)}.uyt small{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.pcard .uym{font-size:17px;line-height:1.55;color:var(--ink);margin:8px 0 14px}
+.uyb{display:flex;flex-wrap:wrap;gap:10px}.uyb .btn{padding:10px 16px;font-size:17px;min-height:50px;border-radius:17px;box-shadow:0 5px 0 var(--sun2)}.uyb .btn.g{box-shadow:0 5px 0 #cfd3e0}.uyb .btn.v{box-shadow:0 5px 0 #3d2a9a}
+.uyb .btn[disabled]{background:#dff5e6;color:#1f6b3a;box-shadow:none}
+.uyc .msg:empty{display:none}
+.uyp{display:flex;align-items:center;gap:10px;margin-top:14px}.uyp .meter{flex:1;margin:0;height:12px}.uyp span{font-weight:900;font-size:14px;color:var(--ink2);white-space:nowrap}
+.uya{display:block;width:100%;margin-top:8px;padding:11px 0;background:none;border:0;font:inherit;font-size:15.5px;font-weight:800;color:var(--violet);text-align:center;cursor:pointer}.uya i{font-style:normal}
+.uyl{display:grid;gap:6px}.uyr{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:14px;background:#f5f3fb;font:inherit;font-size:15.5px;color:var(--ink);text-align:left;cursor:pointer}.uyr b{flex:1;font-weight:800}.uyr i{font-style:normal}.uyr .emo{font-size:22px}.uyr.on{background:#fff0bf}
+
+/* sayt nusxasi: birinchi ekrandagi yordamchi tugma va xabar */
+#wbB{flex:none;display:flex;justify-content:center;padding:6px 14px calc(14px + env(safe-area-inset-bottom))}
+.wbb{display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;background:#fff;color:var(--ink);border:3px solid #ffe08a;border-radius:20px;padding:8px 18px 8px 12px;min-height:56px;max-width:360px;box-shadow:0 6px 16px rgba(45,34,80,.14)}
+.wbb .emo{font-size:30px;flex:none}.wbb b{display:block;font-size:18px;font-weight:900;line-height:1.15}.wbb small{display:block;font-size:14px;font-weight:700;color:var(--ink2);line-height:1.25}
+#wbT{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);z-index:99;background:#2d2250;color:#fff;font-weight:800;font-size:16px;line-height:1.3;text-align:center;border-radius:18px;padding:12px 18px;width:max-content;max-width:86vw;opacity:0;pointer-events:none;transition:.25s}
+#wbT.on{opacity:.96;transform:translate(-50%,0)}
+
 </style>
 </head>
 <body>
@@ -1062,7 +1083,7 @@ html[lang="ru"] .mode button{font-size:19px;padding-left:8px;padding-right:8px;o
    ====================================================== */
 window.BB_CONFIG = {
   appName: "Bilim O‘yini",
-  version: "3.0",
+  version: "3.1",
   author: "",              // masalan: "Maratov Xushvaqt"
   premiumEnabled: true,    // false qilsangiz — hamma bo'limlar bepul bo'ladi
   price: "100 000 so‘m",    // Premium narxi (bir martalik)
@@ -1079,7 +1100,7 @@ window.BB_NOV={"jim":1};
 ;
 window.BB_HAVE={"en":{"tl_anor_0":1,"tl_anor_1":1,"tl_anor_2":1,"tl_anor_3":1,"tl_anor_4":1,"tl_anor_5":1,"tl_ayiq_0":1,"tl_ayiq_1":1,"tl_ayiq_2":1,"tl_ayiq_3":1,"tl_ayiq_4":1,"tl_ayiq_5":1,"tl_baliq_0":1,"tl_baliq_1":1,"tl_baliq_2":1,"tl_baliq_3":1,"tl_baliq_4":1,"tl_baliq_5":1,"tl_bulutcha_0":1,"tl_bulutcha_1":1,"tl_bulutcha_2":1,"tl_bulutcha_3":1,"tl_bulutcha_4":1,"tl_bulutcha_5":1,"tl_chopon_0":1,"tl_chopon_1":1,"tl_chopon_2":1,"tl_chopon_3":1,"tl_chopon_4":1,"tl_chopon_5":1,"tl_chumoli_0":1,"tl_chumoli_1":1,"tl_chumoli_2":1,"tl_chumoli_3":1,"tl_chumoli_4":1,"tl_chumoli_5":1,"tl_echkicha_0":1,"tl_echkicha_1":1,"tl_echkicha_2":1,"tl_echkicha_3":1,"tl_echkicha_4":1,"tl_echkicha_5":1,"tl_eshak_0":1,"tl_eshak_1":1,"tl_eshak_2":1,"tl_eshak_3":1,"tl_eshak_4":1,"tl_eshak_5":1,"tl_goz_0":1,"tl_goz_1":1,"tl_goz_2":1,"tl_goz_3":1,"tl_goz_4":1,"tl_goz_5":1,"tl_gul_0":1,"tl_gul_1":1,"tl_gul_2":1,"tl_gul_3":1,"tl_gul_4":1,"tl_gul_5":1,"tl_kopruk_0":1,"tl_kopruk_1":1,"tl_kopruk_2":1,"tl_kopruk_3":1,"tl_kopruk_4":1,"tl_kopruk_5":1,"tl_kuchuk_0":1,"tl_kuchuk_1":1,"tl_kuchuk_2":1,"tl_kuchuk_3":1,"tl_kuchuk_4":1,"tl_kuchuk_5":1,"tl_kulcha_0":1,"tl_kulcha_1":1,"tl_kulcha_2":1,"tl_kulcha_3":1,"tl_kulcha_4":1,"tl_kulcha_5":1,"tl_mushuk_0":1,"tl_mushuk_1":1,"tl_mushuk_2":1,"tl_mushuk_3":1,"tl_mushuk_4":1,"tl_mushuk_5":1,"tl_non_0":1,"tl_non_1":1,"tl_non_2":1,"tl_non_3":1,"tl_non_4":1,"tl_non_5":1,"tl_qalam_0":1,"tl_qalam_1":1,"tl_qalam_2":1,"tl_qalam_3":1,"tl_qalam_4":1,"tl_qalam_5":1,"tl_qarga_0":1,"tl_qarga_1":1,"tl_qarga_2":1,"tl_qarga_3":1,"tl_qarga_4":1,"tl_qarga_5":1,"tl_quyonuy_0":1,"tl_quyonuy_1":1,"tl_quyonuy_2":1,"tl_quyonuy_3":1,"tl_quyonuy_4":1,"tl_quyonuy_5":1,"tl_shapka_0":1,"tl_shapka_1":1,"tl_shapka_2":1,"tl_shapka_3":1,"tl_shapka_4":1,"tl_shapka_5":1,"tl_sher_0":1,"tl_sher_1":1,"tl_sher_2":1,"tl_sher_3":1,"tl_sher_4":1,"tl_sher_5":1,"tl_sholgom_0":1,"tl_sholgom_1":1,"tl_sholgom_2":1,"tl_sholgom_3":1,"tl_sholgom_4":1,"tl_sholgom_5":1,"tl_toshbaqa_0":1,"tl_toshbaqa_1":1,"tl_toshbaqa_2":1,"tl_toshbaqa_3":1,"tl_toshbaqa_4":1,"tl_toshbaqa_5":1,"tl_tulki_0":1,"tl_tulki_1":1,"tl_tulki_2":1,"tl_tulki_3":1,"tl_tulki_4":1,"tl_tulki_5":1,"tl_uch_0":1,"tl_uch_1":1,"tl_uch_2":1,"tl_uch_3":1,"tl_uch_4":1,"tl_uch_5":1,"tl_urugh_0":1,"tl_urugh_1":1,"tl_urugh_2":1,"tl_urugh_3":1,"tl_urugh_4":1,"tl_urugh_5":1,"tl_uyqu_0":1,"tl_uyqu_1":1,"tl_uyqu_2":1,"tl_uyqu_3":1,"tl_uyqu_4":1,"tl_uyqu_5":1,"tl_uzum_0":1,"tl_uzum_1":1,"tl_uzum_2":1,"tl_uzum_3":1,"tl_uzum_4":1,"tl_uzum_5":1,"tl_xoroz_0":1,"tl_xoroz_1":1,"tl_xoroz_2":1,"tl_xoroz_3":1,"tl_xoroz_4":1,"tl_xoroz_5":1,"tl_yulduz_0":1,"tl_yulduz_1":1,"tl_yulduz_2":1,"tl_yulduz_3":1,"tl_yulduz_4":1,"tl_yulduz_5":1,"tl_zumrad_0":1,"tl_zumrad_1":1,"tl_zumrad_2":1,"tl_zumrad_3":1,"tl_zumrad_4":1,"tl_zumrad_5":1,"to_anor_0":1,"to_anor_1":1,"to_anor_2":1,"to_ayiq_0":1,"to_ayiq_1":1,"to_ayiq_2":1,"to_baliq_0":1,"to_baliq_1":1,"to_baliq_2":1,"to_bulutcha_0":1,"to_bulutcha_1":1,"to_bulutcha_2":1,"to_chopon_0":1,"to_chopon_1":1,"to_chopon_2":1,"to_chumoli_0":1,"to_chumoli_1":1,"to_chumoli_2":1,"to_echkicha_0":1,"to_echkicha_1":1,"to_echkicha_2":1,"to_eshak_0":1,"to_eshak_1":1,"to_eshak_2":1,"to_goz_0":1,"to_goz_1":1,"to_goz_2":1,"to_gul_0":1,"to_gul_1":1,"to_gul_2":1,"to_kopruk_0":1,"to_kopruk_1":1,"to_kopruk_2":1,"to_kuchuk_0":1,"to_kuchuk_1":1,"to_kuchuk_2":1,"to_kulcha_0":1,"to_kulcha_1":1,"to_kulcha_2":1,"to_mushuk_0":1,"to_mushuk_1":1,"to_mushuk_2":1,"to_non_0":1,"to_non_1":1,"to_non_2":1,"to_qalam_0":1,"to_qalam_1":1,"to_qalam_2":1,"to_qarga_0":1,"to_qarga_1":1,"to_qarga_2":1,"to_quyonuy_0":1,"to_quyonuy_1":1,"to_quyonuy_2":1,"to_shapka_0":1,"to_shapka_1":1,"to_shapka_2":1,"to_sher_0":1,"to_sher_1":1,"to_sher_2":1,"to_sholgom_0":1,"to_sholgom_1":1,"to_sholgom_2":1,"to_toshbaqa_0":1,"to_toshbaqa_1":1,"to_toshbaqa_2":1,"to_tulki_0":1,"to_tulki_1":1,"to_tulki_2":1,"to_uch_0":1,"to_uch_1":1,"to_uch_2":1,"to_urugh_0":1,"to_urugh_1":1,"to_urugh_2":1,"to_uyqu_0":1,"to_uyqu_1":1,"to_uyqu_2":1,"to_uzum_0":1,"to_uzum_1":1,"to_uzum_2":1,"to_xoroz_0":1,"to_xoroz_1":1,"to_xoroz_2":1,"to_yulduz_0":1,"to_yulduz_1":1,"to_yulduz_2":1,"to_zumrad_0":1,"to_zumrad_1":1,"to_zumrad_2":1,"tq_anor":1,"tq_ayiq":1,"tq_baliq":1,"tq_bulutcha":1,"tq_chopon":1,"tq_chumoli":1,"tq_echkicha":1,"tq_eshak":1,"tq_goz":1,"tq_gul":1,"tq_kopruk":1,"tq_kuchuk":1,"tq_kulcha":1,"tq_mushuk":1,"tq_non":1,"tq_qalam":1,"tq_qarga":1,"tq_quyonuy":1,"tq_shapka":1,"tq_sher":1,"tq_sholgom":1,"tq_toshbaqa":1,"tq_tulki":1,"tq_uch":1,"tq_urugh":1,"tq_uyqu":1,"tq_uzum":1,"tq_xoroz":1,"tq_yulduz":1,"tq_zumrad":1},"ru":{"tl_anor_0":1,"tl_anor_1":1,"tl_anor_2":1,"tl_anor_3":1,"tl_anor_4":1,"tl_anor_5":1,"tl_ayiq_0":1,"tl_ayiq_1":1,"tl_ayiq_2":1,"tl_ayiq_3":1,"tl_ayiq_4":1,"tl_ayiq_5":1,"tl_baliq_0":1,"tl_baliq_1":1,"tl_baliq_2":1,"tl_baliq_3":1,"tl_baliq_4":1,"tl_baliq_5":1,"tl_bulutcha_0":1,"tl_bulutcha_1":1,"tl_bulutcha_2":1,"tl_bulutcha_3":1,"tl_bulutcha_4":1,"tl_bulutcha_5":1,"tl_chopon_0":1,"tl_chopon_1":1,"tl_chopon_2":1,"tl_chopon_3":1,"tl_chopon_4":1,"tl_chopon_5":1,"tl_chumoli_0":1,"tl_chumoli_1":1,"tl_chumoli_2":1,"tl_chumoli_3":1,"tl_chumoli_4":1,"tl_chumoli_5":1,"tl_echkicha_0":1,"tl_echkicha_1":1,"tl_echkicha_2":1,"tl_echkicha_3":1,"tl_echkicha_4":1,"tl_echkicha_5":1,"tl_eshak_0":1,"tl_eshak_1":1,"tl_eshak_2":1,"tl_eshak_3":1,"tl_eshak_4":1,"tl_eshak_5":1,"tl_goz_0":1,"tl_goz_1":1,"tl_goz_2":1,"tl_goz_3":1,"tl_goz_4":1,"tl_goz_5":1,"tl_gul_0":1,"tl_gul_1":1,"tl_gul_2":1,"tl_gul_3":1,"tl_gul_4":1,"tl_gul_5":1,"tl_kopruk_0":1,"tl_kopruk_1":1,"tl_kopruk_2":1,"tl_kopruk_3":1,"tl_kopruk_4":1,"tl_kopruk_5":1,"tl_kuchuk_0":1,"tl_kuchuk_1":1,"tl_kuchuk_2":1,"tl_kuchuk_3":1,"tl_kuchuk_4":1,"tl_kuchuk_5":1,"tl_kulcha_0":1,"tl_kulcha_1":1,"tl_kulcha_2":1,"tl_kulcha_3":1,"tl_kulcha_4":1,"tl_kulcha_5":1,"tl_mushuk_0":1,"tl_mushuk_1":1,"tl_mushuk_2":1,"tl_mushuk_3":1,"tl_mushuk_4":1,"tl_mushuk_5":1,"tl_non_0":1,"tl_non_1":1,"tl_non_2":1,"tl_non_3":1,"tl_non_4":1,"tl_non_5":1,"tl_qalam_0":1,"tl_qalam_1":1,"tl_qalam_2":1,"tl_qalam_3":1,"tl_qalam_4":1,"tl_qalam_5":1,"tl_qarga_0":1,"tl_qarga_1":1,"tl_qarga_2":1,"tl_qarga_3":1,"tl_qarga_4":1,"tl_qarga_5":1,"tl_quyonuy_0":1,"tl_quyonuy_1":1,"tl_quyonuy_2":1,"tl_quyonuy_3":1,"tl_quyonuy_4":1,"tl_quyonuy_5":1,"tl_shapka_0":1,"tl_shapka_1":1,"tl_shapka_2":1,"tl_shapka_3":1,"tl_shapka_4":1,"tl_shapka_5":1,"tl_sher_0":1,"tl_sher_1":1,"tl_sher_2":1,"tl_sher_3":1,"tl_sher_4":1,"tl_sher_5":1,"tl_sholgom_0":1,"tl_sholgom_1":1,"tl_sholgom_2":1,"tl_sholgom_3":1,"tl_sholgom_4":1,"tl_sholgom_5":1,"tl_toshbaqa_0":1,"tl_toshbaqa_1":1,"tl_toshbaqa_2":1,"tl_toshbaqa_3":1,"tl_toshbaqa_4":1,"tl_toshbaqa_5":1,"tl_tulki_0":1,"tl_tulki_1":1,"tl_tulki_2":1,"tl_tulki_3":1,"tl_tulki_4":1,"tl_tulki_5":1,"tl_uch_0":1,"tl_uch_1":1,"tl_uch_2":1,"tl_uch_3":1,"tl_uch_4":1,"tl_uch_5":1,"tl_urugh_0":1,"tl_urugh_1":1,"tl_urugh_2":1,"tl_urugh_3":1,"tl_urugh_4":1,"tl_urugh_5":1,"tl_uyqu_0":1,"tl_uyqu_1":1,"tl_uyqu_2":1,"tl_uyqu_3":1,"tl_uyqu_4":1,"tl_uyqu_5":1,"tl_uzum_0":1,"tl_uzum_1":1,"tl_uzum_2":1,"tl_uzum_3":1,"tl_uzum_4":1,"tl_uzum_5":1,"tl_xoroz_0":1,"tl_xoroz_1":1,"tl_xoroz_2":1,"tl_xoroz_3":1,"tl_xoroz_4":1,"tl_xoroz_5":1,"tl_yulduz_0":1,"tl_yulduz_1":1,"tl_yulduz_2":1,"tl_yulduz_3":1,"tl_yulduz_4":1,"tl_yulduz_5":1,"tl_zumrad_0":1,"tl_zumrad_1":1,"tl_zumrad_2":1,"tl_zumrad_3":1,"tl_zumrad_4":1,"tl_zumrad_5":1,"to_anor_0":1,"to_anor_1":1,"to_anor_2":1,"to_ayiq_0":1,"to_ayiq_1":1,"to_ayiq_2":1,"to_baliq_0":1,"to_baliq_1":1,"to_baliq_2":1,"to_bulutcha_0":1,"to_bulutcha_1":1,"to_bulutcha_2":1,"to_chopon_0":1,"to_chopon_1":1,"to_chopon_2":1,"to_chumoli_0":1,"to_chumoli_1":1,"to_chumoli_2":1,"to_echkicha_0":1,"to_echkicha_1":1,"to_echkicha_2":1,"to_eshak_0":1,"to_eshak_1":1,"to_eshak_2":1,"to_goz_0":1,"to_goz_1":1,"to_goz_2":1,"to_gul_0":1,"to_gul_1":1,"to_gul_2":1,"to_kopruk_0":1,"to_kopruk_1":1,"to_kopruk_2":1,"to_kuchuk_0":1,"to_kuchuk_1":1,"to_kuchuk_2":1,"to_kulcha_0":1,"to_kulcha_1":1,"to_kulcha_2":1,"to_mushuk_0":1,"to_mushuk_1":1,"to_mushuk_2":1,"to_non_0":1,"to_non_1":1,"to_non_2":1,"to_qalam_0":1,"to_qalam_1":1,"to_qalam_2":1,"to_qarga_0":1,"to_qarga_1":1,"to_qarga_2":1,"to_quyonuy_0":1,"to_quyonuy_1":1,"to_quyonuy_2":1,"to_shapka_0":1,"to_shapka_1":1,"to_shapka_2":1,"to_sher_0":1,"to_sher_1":1,"to_sher_2":1,"to_sholgom_0":1,"to_sholgom_1":1,"to_sholgom_2":1,"to_toshbaqa_0":1,"to_toshbaqa_1":1,"to_toshbaqa_2":1,"to_tulki_0":1,"to_tulki_1":1,"to_tulki_2":1,"to_uch_0":1,"to_uch_1":1,"to_uch_2":1,"to_urugh_0":1,"to_urugh_1":1,"to_urugh_2":1,"to_uyqu_0":1,"to_uyqu_1":1,"to_uyqu_2":1,"to_uzum_0":1,"to_uzum_1":1,"to_uzum_2":1,"to_xoroz_0":1,"to_xoroz_1":1,"to_xoroz_2":1,"to_yulduz_0":1,"to_yulduz_1":1,"to_yulduz_2":1,"to_zumrad_0":1,"to_zumrad_1":1,"to_zumrad_2":1,"tq_anor":1,"tq_ayiq":1,"tq_baliq":1,"tq_bulutcha":1,"tq_chopon":1,"tq_chumoli":1,"tq_echkicha":1,"tq_eshak":1,"tq_goz":1,"tq_gul":1,"tq_kopruk":1,"tq_kuchuk":1,"tq_kulcha":1,"tq_mushuk":1,"tq_non":1,"tq_qalam":1,"tq_qarga":1,"tq_quyonuy":1,"tq_shapka":1,"tq_sher":1,"tq_sholgom":1,"tq_toshbaqa":1,"tq_tulki":1,"tq_uch":1,"tq_urugh":1,"tq_uyqu":1,"tq_uzum":1,"tq_xoroz":1,"tq_yulduz":1,"tq_zumrad":1}};
 ;
-window.BB_HAS_AUDIO=true;
+window.BB_OVMB=47;window.BB_HAS_AUDIO=true;
 ;
 /* Bilim O'yini — ma'lumotlar va ovoz matnlari.
    Brauzerda ham, Node'da ham ishlaydi (build va ovoz ro'yxati uchun). */
@@ -4864,7 +4885,7 @@ window.BB_HAS_AUDIO=true;
 
   /* ================= saqlash ================= */
   // Har bir bolaning o'z yutuqlari bor (1-profil eski kalitlarda qoladi); umumiy: sozlamalar, premium, til
-  var PKEYS = { age: 1, stars: 1, stats: 1, paint: 1, learned: 1, lv: 1, xp: 1, ex: 1, cert: 1, tl: 1, ch: 1, dq: 1, rk: 1, wk: 1, goal: 1, rc: 1 };
+  var PKEYS = { age: 1, stars: 1, stats: 1, paint: 1, learned: 1, lv: 1, xp: 1, ex: 1, cert: 1, tl: 1, ch: 1, dq: 1, rk: 1, wk: 1, goal: 1, rc: 1, uy: 1 };
   var PID = 1;
   try { PID = Number(localStorage.getItem('bb2_pcur')) || 1; } catch (e) { }
   function kk(k) { return 'bb2_' + (PKEYS[k] && PID > 1 ? 'p' + PID + '_' : '') + k; }
@@ -4898,6 +4919,7 @@ window.BB_HAS_AUDIO=true;
     dq: store.get('dq', null),
     goal: store.get('goal', null),
     rc: store.get('rc', {}),
+    uy: store.get('uy', null), // «Uyda o'ynaymiz»: bugungi o'yin va bajarilganlari
     lang: store.raw('lang', null),
     profs: store.raw('profs', [{ id: 1, name: '', surname: '', av: '🦊' }]),
     pid: PID
@@ -4951,7 +4973,7 @@ window.BB_HAS_AUDIO=true;
   function save() {
     store.set('age', S.age); store.set('stars', S.stars); store.set('stats', S.stats); store.set('set', S.set);
     store.set('prem', S.premium); store.set('day', S.day); store.set('paint', S.paint); store.set('learned', S.learned); store.set('lv', S.lv);
-    store.set('xp', S.xp); store.set('ex', S.ex); store.set('cert', S.cert); store.set('tl', S.tl); store.set('ch', S.ch); store.set('rk', S.rk); store.set('wk', S.wk); store.set('dq', S.dq); store.set('goal', S.goal); store.set('rc', S.rc);
+    store.set('xp', S.xp); store.set('ex', S.ex); store.set('cert', S.cert); store.set('tl', S.tl); store.set('ch', S.ch); store.set('rk', S.rk); store.set('wk', S.wk); store.set('dq', S.dq); store.set('goal', S.goal); store.set('uy', S.uy); store.set('rc', S.rc);
     store.rawSet('profs', S.profs);
   }
   BB.save = save;
@@ -5199,7 +5221,7 @@ window.BB_HAS_AUDIO=true;
         } else tts(text, fin, key);
       });
     }
-    return { play: playOne, seq: seq, stop: stopAll, init: init, hasUz: function () { return !!uz; }, files: function () { return fileOK || !!pack; } };
+    return { play: playOne, seq: seq, stop: stopAll, init: init, hasUz: function () { return !!uz; }, can: function (l) { return !!voiceFor(l); }, files: function () { return fileOK || !!pack; } };
   })();
 
   /* ================= subtitr (yozuv) ================= */
@@ -5650,8 +5672,10 @@ window.BB_HAS_AUDIO=true;
   }
 
   /* ================= ota-onalar bo'limi ================= */
-  var installEvt = null;
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  BB.inst = null; // brauzer «bosh ekranga qo'shish» taklifi (web.js ishlatadi)
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); BB.inst = e; if (BB.onInst) BB.onInst(); });
+  addEventListener('appinstalled', function () { BB.inst = null; if (BB.onInst) BB.onInst(); });
+  BB.askInst = function () { var i = BB.inst; if (!i) return; BB.inst = null; try { i.prompt(); } catch (e) { } if (BB.onInst) BB.onInst(); };
 
   function openParent(focus) {
     stopSession();
@@ -5696,8 +5720,7 @@ window.BB_HAS_AUDIO=true;
       '<div class="set"><span>Tovush effektlari</span>' + seg('sfx', S.set.sfx, [[true, 'Yoqiq'], [false, 'O‘chiq']]) + '</div>' +
       '<div class="set"><span>Kunlik ekran vaqti</span>' + seg('limit', S.set.limit, [[0, 'Cheksiz'], [15, '15 daq'], [30, '30 daq'], [45, '45 daq']]) + '</div></div>' +
       '<div class="pcard"><h3>Ilova haqida</h3><p>' + emo('🔒') + ' Reklama yo‘q, begona odam bilan yozishmaysiz. Yutuqlar shu qurilmada saqlanadi' + (BB.play.on ? '. Onlayn o‘yin yoqilmaguncha hech qayerga hech narsa yuborilmaydi; yoqilsa ham ismingiz yuborilmaydi, faqat rasm-belgi va umumiy nom.' : '; reytingda faqat o‘zingiz ruxsat bersangiz ism (familiyasiz), avatar va ballar ko‘rinadi.') + '</p>' +
-      '<p>' + emo('📶') + ' Ilova internetsiz ham ishlaydi.</p>' +
-      (installEvt ? '<p><button class="btn" id="instBtn">Telefonga o‘rnatish</button></p>' : '') +
+      (BB.ovozSoroq ? '' : '<p>' + emo('📶') + ' Ilova internetsiz ham ishlaydi.</p>') +
       '<p class="small">' + esc(CFG.appName || 'Bilim O‘yini') + ' · versiya ' + esc(CFG.version || '2.0') + (CFG.author ? ' · ' + esc(CFG.author) : '') + '</p>' +
       '<p><button class="btn g" id="resetBtn">Yutuqlarni nolga tushirish</button></p><div class="msg" id="resetMsg"></div></div>';
     var body = $('#parentBody'); body.innerHTML = h;
@@ -5738,7 +5761,6 @@ window.BB_HAS_AUDIO=true;
         else { $('#codeMsg').textContent = 'Kod noto‘g‘ri. Tekshirib, qayta kiriting.'; Snd.bad(); }
         return;
       }
-      if (e.target.closest('#instBtn') && installEvt) { installEvt.prompt(); installEvt = null; return; }
       if (e.target.closest('#resetBtn')) {
         var m = $('#resetMsg');
         if (m.dataset.sure) { S.stars = 0; S.stats = {}; S.learned = {}; S.paint = {}; S.lv = {}; save(); openParent(); }
@@ -5837,8 +5859,8 @@ window.BB_HAS_AUDIO=true;
     // internetsiz ishlash
     try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.BB_NO_SW && !window.BB_NATIVE) {
       navigator.serviceWorker.register('sw.js').catch(function () { });
-      // oldin uzilib qolgan bo'lsa, qolgan ovozlarni fonda yuklab oladi
-      setTimeout(function () { try { navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage('ovozlar'); }); } catch (e) { } }, 20000);
+      // bosh ekrandan ochilgan bo'lsa hamma ovozni, oldin yuklay boshlagan bo'lsa qolganini fonda yuklab oladi; oddiy tashrifda internet tejaladi
+      setTimeout(function () { try { navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage(BB.ovozSoroq ? BB.ovozSoroq() : 'ovozlar'); }); } catch (e) { } }, 20000);
     } } catch (e) { }
 
     Nav.show('splash');
@@ -10812,6 +10834,364 @@ window.BB_FLAGS={
     if (o) { openChest(); return; }
     if (e.target.closest && e.target.closest('[data-goal="show"]')) celebrate();
   });
+})();
+
+;
+/* Google Play versiyasi: ota-ona fikrini ilovaning Play sahifasida yozadi.
+   Sinov paytida u yerdagi yozuvni faqat ishlab chiquvchi ko'radi, keyinroq oddiy sharh bo'ladi. Ma'lumot yig'ilmaydi — faqat tashqi havola. */
+(function () {
+  'use strict';
+  if (!window.BB_PLAY) return;
+  var BB = window.BB, emo = BB.u.emo, prev = BB.parentCards, P = function (o) { return BB.pick(o); };
+  BB.parentCards = function () {
+    return '<div class="pcard" id="pFikr"><h3>' + emo('💬') + ' ' + P({ uz: 'Fikringizni yozing', ru: 'Напишите нам отзыв', en: 'Tell us what you think' }) + '</h3>' +
+      '<p class="small">' + P({
+        uz: 'Bolangizga nima yoqdi? Nima noqulay, nima yetishmaydi? Google Play’dagi sahifamizda yozing, ilovani fikringizga qarab yangilab boramiz.',
+        ru: 'Что понравилось ребёнку? Что неудобно, чего не хватает? Напишите на нашей странице в Google Play: мы обновляем приложение по вашим отзывам.',
+        en: 'What did your child enjoy? What is awkward or missing? Write on our Google Play page: we update the app based on your feedback.'
+      }) + '</p><div class="uyb"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=uz.bilimoyini.app">' + emo('✍️') + ' ' +
+      P({ uz: 'Google Play’da yozish', ru: 'Написать в Google Play', en: 'Write on Google Play' }) + '</a></div></div>' + prev();
+  };
+})();
+
+;
+/* Bilim O'yini — «Uyda o'ynaymiz»: ota-onalar uchun telefonsiz o'yinlar matni (brauzerda ham, build.js da ham ishlaydi) */
+(function (root) {
+  'use strict';
+  var Y = { list: [], by: {} };
+  // add(id, yosh guruhi, belgi, [tegishli bo'limlar], [uz nomi, uz matni], [ru ...], [en ...])
+  function add(id, age, ic, g, uz, ru, en) {
+    var t = { id: id, age: age, ic: ic, g: g, n: { uz: uz[0], ru: ru[0], en: en[0] }, t: { uz: uz[1], ru: ru[1], en: en[1] } };
+    Y.list.push(t); Y.by[id] = t;
+  }
+
+  /* ================= 3–4 yosh ================= */
+  add('3_1', 3, '🥄', ['sanoq', 'matematika'],
+    ['Qoshiqlarni sana', 'Dasturxonga qoshiqlarni bolangiz qo‘ysin. «Bugun necha kishimiz?» deb so‘rang. Har kishiga bittadan qoshiq. Oxirida birga sanang: bir, ikki, uch, to‘rt. Demak, nechta? Adashsa, to‘g‘rilamang. «Qani, yana birga sanaymiz», deng.'],
+    ['Посчитай ложки', 'Пусть ложки на стол разложит ребёнок. Спросите: «Сколько нас сегодня?» Каждому по одной ложке. В конце посчитайте вместе: один, два, три, четыре. Значит, сколько? Если ошибся, не поправляйте. Скажите: «Давай ещё раз посчитаем вместе».'],
+    ['Count the spoons', 'Let your child set out the spoons. Ask, “How many of us are eating today?” One spoon for each person. At the end, count together: one, two, three, four. So how many is that? If they slip, don’t correct them. Say, “Let’s count again together.”']);
+  add('3_2', 3, '🔴', ['ranglar', 'saralash'],
+    ['Rang ovi', 'Bugun qizil kuni bo‘lsin. Bolangiz uydan beshta qizil narsa topsin: paypoq, olma, kitob, koptok, ko‘ylak. Har birining nomini aytib, bir joyga to‘plasin. Oxirida birga sanang. Ertaga rangni uning o‘zi tanlaydi.'],
+    ['Охота за цветом', 'Пусть сегодня будет красный день. Ребёнок находит дома пять красных вещей: носок, яблоко, книгу, мяч, рубашку. Называет каждую и складывает в одно место. В конце посчитайте вместе. Завтра цвет выбирает он сам.'],
+    ['Colour hunt', 'Make today a red day. Your child finds five red things at home: a sock, an apple, a book, a ball, a shirt. They name each one and put them all in one place. Count them together at the end. Tomorrow they choose the colour.']);
+  add('3_3', 3, '🧦', ['juftlar', 'soyalar'],
+    ['Paypoqning jufti', 'Yuvilgan paypoqlarni aralashtirib, bolangizning oldiga qo‘ying. Har biriga juftini topsin. Avval uch juft yetadi, keyin beshta. «Bular bir xilmi? Nimasi boshqacha?» deb so‘rang. Bolangiz diqqatini mashq qiladi, sizga esa yordam bo‘ladi.'],
+    ['Пара для носка', 'Перемешайте чистые носки и положите перед ребёнком. Пусть найдёт каждому пару. Сначала хватит трёх пар, потом пяти. Спросите: «Они одинаковые? Чем отличаются?» Ребёнок тренирует внимание, а вам помощь.'],
+    ['Find the matching sock', 'Mix up the clean socks and put them in front of your child. They find a match for each one. Start with three pairs, then try five. Ask, “Are these the same? What is different?” They practise paying attention, and you get help.']);
+  add('3_4', 3, '🍲', ['mantiq', 'saralash', 'pazl'],
+    ['Katta, o‘rtacha, kichik', 'Uchta qozon yoki idish oling. Bolangiz ularni kattasidan kichigigacha tersin. Keyin har biriga qopqog‘ini topsin. «Qaysi biri to‘g‘ri keladi?» deb so‘rang va shoshilmay kuting. Darrov aytib bermang: sinab ko‘rib, o‘zi topsin.'],
+    ['Большой, средний, маленький', 'Возьмите три кастрюли или миски. Пусть ребёнок расставит их от большой к маленькой. Потом подберёт каждой крышку. Спросите: «Какая подойдёт?» — и спокойно подождите. Не подсказывайте сразу: пусть попробует и найдёт сам.'],
+    ['Big, medium, small', 'Take three pots or bowls. Your child lines them up from biggest to smallest, then finds the lid for each. Ask, “Which one fits?” and wait. Don’t give the answer straight away: let them try and find it themselves.']);
+  add('3_5', 3, '🐱', ['hayvonlar'],
+    ['Men kimman?', 'Siz mushukdek miyovlang, bolangiz topsin. Keyin navbat unga: u ko‘rsatadi, siz topasiz. Endi ovoz chiqarmay o‘ynang. Fil qanday yuradi? Quyon-chi? Topganda so‘rang: «U nima yeydi? Qayerda yashaydi?»'],
+    ['Кто я?', 'Вы мяукаете, как кошка, ребёнок угадывает. Потом меняйтесь: он показывает, вы угадываете. Теперь без звука. Как ходит слон? А заяц? Когда угадали, спросите: «Что он ест? Где живёт?»'],
+    ['Who am I?', 'You miaow like a cat and your child guesses. Then swap: they act, you guess. Now play without any sound. How does an elephant walk? And a rabbit? After each guess ask, “What does it eat? Where does it live?”']);
+  add('3_6', 3, '🔵', ['shakllar', 'geometriya'],
+    ['Shakl ovchilari', 'Uydan doira qidiring: likopcha, qopqoq, soat. Keyin to‘rtburchak: eshik, kitob, deraza. Bolangiz shaklning chetidan barmog‘ini yurgizib chiqsin. «Burchagi bormi? Nechta?» deb so‘rang. Ertaga ko‘chada davom eting.'],
+    ['Охотники за фигурами', 'Ищите дома круги: тарелка, крышка, часы. Потом прямоугольники: дверь, книга, окно. Пусть ребёнок проведёт пальцем по краю. Спросите: «Есть ли углы? Сколько?» Завтра продолжите на улице.'],
+    ['Shape hunters', 'Look for circles at home: a plate, a lid, a clock. Then rectangles: a door, a book, a window. Your child runs a finger along the edge. Ask, “Does it have corners? How many?” Carry on outside tomorrow.']);
+  add('3_7', 3, '📖', ['ertak', 'tillar'],
+    ['Ertakni sen ayt', 'Bolangiz yaxshi biladigan ertakni boshlang va eng qiziq joyida to‘xtang. «Keyin nima bo‘ldi?» deb so‘rang. Ikki og‘iz gapirsa ham, maqtang va davom eting. Ba’zan ataylab adashing. U sizni to‘g‘rilaydi va o‘zi ham ko‘proq gapiradi.'],
+    ['Расскажи сказку ты', 'Начните сказку, которую ребёнок хорошо знает, и остановитесь на самом интересном. Спросите: «А что было дальше?» Даже за пару слов похвалите и продолжайте. Иногда нарочно ошибайтесь: он вас поправит и сам станет говорить больше.'],
+    ['You tell the story', 'Start a story your child knows well and stop at the most exciting part. Ask, “What happened next?” Even if it’s only a couple of words, praise them and go on. Sometimes make a mistake on purpose: they will correct you and end up talking more.']);
+  add('3_8', 3, '✏️', ['alifbo'],
+    ['Ismimning harfi', 'Bolangiz ismining birinchi harfini qog‘ozga katta qilib yozing. U barmog‘i bilan ustidan yursin. Keyin shu harfni birga qidiring: sut qutisida, kitobda, ko‘chadagi yozuvda. Topganda tovushini ayting. Hozircha bitta harf yetadi.'],
+    ['Буква моего имени', 'Напишите крупно первую букву имени ребёнка. Пусть обведёт её пальцем. Потом вместе ищите эту букву: на пакете молока, в книге, на вывеске. Нашли — назовите её звук. Пока хватит одной буквы.'],
+    ['The letter of my name', 'Write the first letter of your child’s name in big print. They trace it with a finger. Then look for that letter together: on a milk carton, in a book, on a street sign. When you find it, say its sound. One letter is enough for now.']);
+  add('3_9', 3, '👏', ['musiqa', 'sharlar', 'sanoq'],
+    ['Qarsak o‘yini', 'Ikki marta qarsak chaling, bolangiz ham shuncha chalsin. Keyin uch marta. Endi aralashtiring: bir qarsak, bir tizzaga, yana qarsak. U takrorlasin. Keyin u o‘ylab topadi, siz takrorlaysiz. Ataylab adashsangiz, juda xursand bo‘ladi.'],
+    ['Игра в хлопки', 'Хлопните два раза, пусть ребёнок повторит. Потом три раза. Теперь смешайте: хлопок, по коленям, снова хлопок. Он повторяет. Потом он придумывает, а вы повторяете. Ошибитесь нарочно — он будет в восторге.'],
+    ['Clapping game', 'Clap twice and your child claps the same. Then three times. Now mix it up: clap, tap your knees, clap again. They copy you. Then they make one up and you copy. Get it wrong on purpose and they will be delighted.']);
+  add('3_10', 3, '🧩', ['pazl', 'boyash'],
+    ['O‘zimiz yasagan pazl', 'Eski otkritka yoki quti rasmini to‘rt bo‘lakka qirqing, qaychini o‘zingiz ushlang. Bolangiz bo‘laklarni yig‘sin. Eplasa, keyingi rasmni olti bo‘lakka qirqing. Qiynalsa, bitta bo‘lagini joyiga qo‘yib bering, qolganini o‘zi topadi.'],
+    ['Пазл своими руками', 'Разрежьте старую открытку или картинку с коробки на четыре части, ножницы держите сами. Ребёнок собирает. Получилось — следующую режьте на шесть. Если трудно, положите одну часть на место, остальные он найдёт сам.'],
+    ['A puzzle we made', 'Cut an old card or the picture on a box into four pieces; you hold the scissors. Your child puts it back together. If that works, cut the next one into six. If it’s hard, place one piece for them and let them find the rest.']);
+
+  /* ================= 5–6 yosh ================= */
+  add('5_1', 5, '🫖', ['matematika', 'sanoq'],
+    ['Mehmon keldi', 'Dasturxonga to‘rtta piyola qo‘ying. «Ikkita mehmon keldi. Endi nechta piyola kerak?» Bolangiz o‘zi qo‘yib, sanab ko‘rsin. Keyin: «Bittasi ketdi. Nechta qoldi?» Avval piyolalar bilan, keyin barmoq bilan, oxirida xayolida hisoblasin.'],
+    ['Пришли гости', 'Поставьте на стол четыре пиалы. «Пришли двое гостей. Сколько пиал теперь нужно?» Пусть ребёнок поставит и посчитает. Потом: «Один ушёл. Сколько осталось?» Сначала с пиалами, потом на пальцах, в конце — в уме.'],
+    ['Guests are here', 'Put four cups on the table. “Two guests have come. How many cups do we need now?” Your child adds them and counts. Then: “One guest left. How many are there?” First with cups, then on fingers, and finally in their head.']);
+  add('5_2', 5, '🛒', ['matematika'],
+    ['Uydagi do‘kon', 'Uyda do‘kon oching: olma ikki so‘m, sut uch so‘m, non besh so‘m. Qog‘ozdan pul yasang. Bolangiz sotuvchi, siz xaridor. «Olma bilan non necha so‘m bo‘ladi? O‘n so‘m bersam, qaytimi qancha?» Ertaga o‘rningizni almashtiring.'],
+    ['Домашний магазин', 'Откройте дома магазин: яблоко — две монеты, молоко — три, хлеб — пять. Деньги сделайте из бумаги. Ребёнок продавец, вы покупатель. «Сколько стоят яблоко и хлеб? Если я дам десять, сколько сдачи?» Завтра поменяйтесь.'],
+    ['Shop at home', 'Open a shop at home: an apple costs two coins, milk three, bread five. Make paper money. Your child is the shopkeeper and you are the customer. “How much are the apple and the bread? If I give you ten, what is my change?” Swap tomorrow.']);
+  add('5_3', 5, '🔗', ['alifbo'],
+    ['So‘zlar zanjiri', 'Yo‘lda ketayotib o‘ynang. Siz «olma» deysiz. U qaysi tovush bilan tugadi? «A». Endi bolangiz «a» bilan boshlanadigan so‘z topadi: «anor». Navbat yana sizda. Yozish shart emas, tovushni eshitsa bo‘ldi. O‘qish shundan boshlanadi.'],
+    ['Цепочка слов', 'Играйте по дороге. Вы говорите «слон». На какой звук оно кончается? «Н». Теперь ребёнок ищет слово на «н»: «нос». Снова ваша очередь. Писать не нужно, важно услышать звук. С этого начинается чтение.'],
+    ['Word chain', 'Play on the way somewhere. You say “sun”. What sound does it end with? “N”. Now your child finds a word that starts with “n”: “nest”. Then it’s your turn again. No writing needed, just hearing the sound. Reading starts here.']);
+  add('5_4', 5, '🍴', ['mantiq', 'ranglar'],
+    ['Keyin nima keladi?', 'Stolga tering: qoshiq, vilka, qoshiq, vilka. Keyin nima keladi? Endi qiyinroq: ikkita qoshiq, bitta vilka, yana ikkita qoshiq. Bolangiz davom ettirsin. Keyin qoidani o‘zi o‘ylab topsin, siz toping. Ataylab bitta xato qiling-chi, sezarmikan?'],
+    ['Что дальше?', 'Выложите на столе: ложка, вилка, ложка, вилка. Что дальше? Теперь сложнее: две ложки, одна вилка, снова две ложки. Пусть ребёнок продолжит. Потом он придумает правило, а вы отгадаете. Сделайте одну ошибку нарочно: заметит ли?'],
+    ['What comes next?', 'Lay out a spoon, a fork, a spoon, a fork. What comes next? Now a harder one: two spoons, one fork, two spoons again. Your child carries on. Then they invent a rule and you work it out. Make one mistake on purpose: will they notice?']);
+  add('5_5', 5, '🔦', ['soyalar', 'geometriya', 'shakllar'],
+    ['Soya teatri', 'Kechqurun stol chirog‘ini yoqib, qo‘lingiz soyasini devorga tushiring. Quyonmi, qushmi? Bolangiz topsin. Qo‘l chiroqqa yaqinlashsa, soya kattalashadimi yoki kichrayadimi? Avval taxmin qilsin, keyin tekshirsin. Faqat chiroqqa qo‘l tekkizmang.'],
+    ['Театр теней', 'Вечером включите настольную лампу и покажите на стене тень от руки. Заяц или птица? Пусть ребёнок угадает. Если поднести руку ближе к лампе, тень станет больше или меньше? Сначала предположит, потом проверит. Только лампу не трогайте.'],
+    ['Shadow theatre', 'In the evening switch on a table lamp and make a hand shadow on the wall. A rabbit or a bird? Your child guesses. If your hand moves closer to the lamp, does the shadow grow or shrink? Guess first, then check. Just don’t touch the lamp.']);
+  add('5_6', 5, '👀', ['juftlar'],
+    ['Nima yo‘qoldi?', 'Laganga oltita narsa qo‘ying: kalit, qoshiq, qalam, piyola, taroq, kitob. Bolangiz yaxshilab qarasin va ko‘zini yumsin. Siz bittasini yashiring. Nima yo‘qoldi? Topsa, endi ikkitasini yashiring. Keyin u yashiradi, siz topasiz.'],
+    ['Что пропало?', 'Положите на поднос шесть вещей: ключ, ложку, карандаш, пиалу, расчёску, книгу. Ребёнок внимательно смотрит и закрывает глаза. Вы прячете одну. Что пропало? Угадал — прячьте две. Потом прячет он, а угадываете вы.'],
+    ['What is missing?', 'Put six things on a tray: a key, a spoon, a pencil, a cup, a comb, a book. Your child looks carefully, then closes their eyes. You hide one. What is missing? If they get it, hide two. Then they hide and you guess.']);
+  add('5_7', 5, '🗣️', ['tillar'],
+    ['Kuniga uchta so‘z', 'Kuniga uchta inglizcha so‘z yetadi. Nonushtada: apple, milk, bread. Kun bo‘yi shu narsalarni ko‘rganda inglizchasini ayting. Kechqurun so‘rang: «Bugun qaysi so‘zlarni o‘rgandik?» Unutgan bo‘lsa, aytib bering. Ertaga yana uchta.'],
+    ['Три слова в день', 'Три английских слова в день — достаточно. За завтраком: apple, milk, bread. Весь день, увидев эти вещи, называйте их по-английски. Вечером спросите: «Какие слова мы сегодня выучили?» Забыл — подскажите. Завтра ещё три.'],
+    ['Three words a day', 'Three new words a day are plenty. At breakfast try Uzbek: olma, sut, non — apple, milk, bread. Say them each time you see those things. In the evening ask, “Which words did we learn today?” If they forget, help. Three more tomorrow.']);
+  add('5_8', 5, '🦅', ['hayvonlar', 'saralash'],
+    ['Uchadi, suzadi, yuguradi', 'Siz hayvon nomini aytasiz, bolangiz ko‘rsatadi: uchsa, qo‘lini qoqadi, suzsa, qulochlaydi, yugursa, joyida yuguradi. Burgut! Baliq! Ot! Endi qiyinrog‘i: o‘rdak. U uchadi ham, suzadi ham. Bolangiz nima qilarkin?'],
+    ['Летает, плавает, бегает', 'Вы называете животное, ребёнок показывает: летает — машет руками, плавает — гребёт, бегает — бежит на месте. Орёл! Рыба! Лошадь! А теперь труднее: утка. Она и летает, и плавает. Что он придумает?'],
+    ['Fly, swim, run', 'You name an animal and your child acts it out: if it flies, they flap; if it swims, they paddle; if it runs, they run on the spot. Eagle! Fish! Horse! Now a tricky one: a duck. It flies and it swims. What will they do?']);
+  add('5_9', 5, '♟️', ['shaxmat', 'partiya', 'shashka'],
+    ['Avval o‘yla, keyin yur', 'Shashka yoki shaxmat taxtasini oling. Bolangiz yurishdan oldin aytsin: «Men bunday yursam, siz nima qilasiz?» Shoshirmang, o‘ylasin. Yutqazsa, birga orqaga qayting: qaysi joyda boshqacha yursa bo‘lardi?'],
+    ['Сначала подумай', 'Возьмите шашки или шахматы. Перед ходом ребёнок говорит: «Если я пойду так, что сделаете вы?» Не торопите, пусть подумает. Если проиграл, вернитесь вместе назад: где можно было пойти иначе?'],
+    ['Think first, then move', 'Get out a draughts or chess board. Before each move your child says, “If I go here, what will you do?” Don’t rush them. If they lose, go back together: where could they have moved differently?']);
+  add('5_10', 5, '📚', ['ertak', 'boyash', 'pazl'],
+    ['Uch rasmli ertak', 'Qog‘ozni uchga buklang. Birinchi qismiga ertakning boshini, ikkinchisiga o‘rtasini, uchinchisiga oxirini chizsin. Keyin rasmlarga qarab sizga aytib bersin. «Nega shunday bo‘ldi?» deb so‘rang. Chiroyli chizishi shart emas, gapirib bersa bo‘ldi.'],
+    ['Сказка в трёх картинках', 'Сложите лист на три части. В первой ребёнок рисует начало сказки, во второй — середину, в третьей — конец. Потом рассказывает вам по картинкам. Спросите: «Почему так вышло?» Рисовать красиво не обязательно, главное — рассказать.'],
+    ['A story in three pictures', 'Fold a sheet of paper into three. Your child draws the beginning of a story in the first part, the middle in the second and the end in the third. Then they tell it to you from the pictures. Ask, “Why did that happen?” It needn’t be pretty; telling it is what counts.']);
+
+  /* ================= 7 yosh ================= */
+  add('7_1', 7, '🧾', ['matematika'],
+    ['Chamalab ko‘r', 'Do‘konda bolangizga uchta narsaning narxini ayting. Hammasi ellik mingdan oshadimi, yo‘qmi? Avval chamalab aytsin, keyin kassada tekshiring. Aniq topishi shart emas, yaqin kelsa ham maqtang. Chamalashni bilgan bola hisobda xatosini o‘zi sezadi.'],
+    ['Прикинь на глаз', 'В магазине назовите ребёнку цены трёх товаров. Вместе больше пятидесяти тысяч или нет? Сначала пусть прикинет, потом проверьте на кассе. Точно угадывать не нужно: похвалите, если близко. Кто умеет прикидывать, сам замечает ошибки в счёте.'],
+    ['Make an estimate', 'At the shop, tell your child the prices of three things. Is the total more or less than fifty thousand? They estimate first, then you check at the till. It needn’t be exact; praise a close guess. Children who can estimate notice their own mistakes in sums.']);
+  add('7_2', 7, '🔢', ['matematika', 'sanoq'],
+    ['Qator-qator', 'Stolga loviyani tering: uch qator, har qatorda to‘rttadan. Hammasi nechta? Avval sanasin, keyin qo‘shsin: to‘rt, sakkiz, o‘n ikki. Demak, uch karra to‘rt, o‘n ikki. Ko‘paytirish shu! Boshqa qatorlarni o‘zi tersin. Uyda kichkintoy bo‘lsa, loviyani keyin yig‘ib oling.'],
+    ['Ряд за рядом', 'Разложите на столе фасоль: три ряда по четыре. Сколько всего? Сначала пусть посчитает, потом сложит: четыре, восемь, двенадцать. Значит, трижды четыре — двенадцать. Это и есть умножение! Другие ряды выложит сам. Если дома есть малыш, потом уберите фасоль.'],
+    ['Row by row', 'Lay out beans on the table: three rows of four. How many altogether? First they count, then they add: four, eight, twelve. So three times four is twelve. That is multiplication! They make other rows themselves. If there is a toddler at home, put the beans away afterwards.']);
+  add('7_3', 7, '🌍', ['davlatlar'],
+    ['Dasturxondagi dunyo', 'Dasturxonga qarang: choy qaysi davlatdan kelgan? Banan-chi? Qutisidagi yozuvni bolangiz o‘qisin. O‘sha davlatni xaritadan toping, bayrog‘ini chizing. Haftada bitta davlat yetadi. Yakshanba kuni u sizga shu davlat haqida uchta gap aytib beradi.'],
+    ['Мир на столе', 'Посмотрите на стол: из какой страны приехал чай? А бананы? Пусть ребёнок прочитает надпись на упаковке. Найдите страну на карте, нарисуйте её флаг. Одной страны в неделю достаточно. В воскресенье он расскажет вам о ней три предложения.'],
+    ['The world on our table', 'Look at the table: which country did the tea come from? And the bananas? Your child reads the label. Find the country on a map and draw its flag. One country a week is enough. On Sunday they tell you three things about it.']);
+  add('7_4', 7, '📐', ['geometriya', 'shakllar', 'soyalar', 'pazl'],
+    ['Qog‘oz sirlari', 'Kvadrat qog‘ozni burchakma-burchak buklang: uchburchak chiqdi. Yana bir marta buklang. Endi ochsak, nechta uchburchak ko‘rinadi? Avval taxmin qilsin, keyin ochib sanasin. To‘rtta kichkinasini hamma topadi. Kattalarini ham topa olarmikan?'],
+    ['Секреты бумаги', 'Сложите квадратный лист с угла на угол: получился треугольник. Сложите ещё раз. Если развернуть, сколько треугольников будет видно? Сначала пусть предположит, потом развернёт и посчитает. Четыре маленьких найдут все. А большие найдёт?'],
+    ['Paper secrets', 'Fold a square sheet corner to corner: you get a triangle. Fold it once more. If we open it, how many triangles will we see? Guess first, then open and count. Everyone finds the four small ones. Can they find the big ones too?']);
+  add('7_5', 7, '✉️', ['alifbo'],
+    ['Muzlatgichdagi xat', 'Har kuni muzlatgichga bitta kichkina xat yopishtiring: «Bugun kechki ovqatga nima pishiramiz?» Bolangiz o‘qib, tagiga javob yozsin. Xatosini qizil bilan to‘g‘rilamang. O‘sha so‘zni o‘z javobingizda to‘g‘ri yozing, o‘zi payqaydi.'],
+    ['Записка на холодильнике', 'Каждый день вешайте на холодильник короткую записку: «Что приготовим на ужин?» Ребёнок читает и пишет ответ ниже. Не исправляйте ошибки красным. Напишите это слово правильно в своём ответе — он сам заметит.'],
+    ['A note on the fridge', 'Put a short note on the fridge every day: “What shall we cook for dinner?” Your child reads it and writes an answer below. Don’t correct mistakes in red. Use the same word, spelled correctly, in your reply, and they will notice.']);
+  add('7_6', 7, '❓', ['mantiq', 'hayvonlar', 'saralash'],
+    ['Ha yoki yo‘q', 'Bir narsani o‘ylab qo‘ying. Bolangiz savol beradi, siz faqat «ha» yoki «yo‘q» deysiz. Tirikmi? Uydami? Stoldan kattami? O‘nta savolda topsin. Keyin navbatni almashtiring. Qaysi savol ko‘proq yordam berganini birga gaplashing.'],
+    ['Да или нет', 'Загадайте предмет. Ребёнок задаёт вопросы, вы отвечаете только «да» или «нет». Он живой? Он дома? Он больше стола? Пусть угадает за десять вопросов. Потом поменяйтесь. Обсудите вместе, какой вопрос помог больше всего.'],
+    ['Yes or no', 'Think of a thing. Your child asks questions and you only answer “yes” or “no”. Is it alive? Is it at home? Is it bigger than the table? They have ten questions to guess it. Then swap. Talk about which question helped the most.']);
+  add('7_7', 7, '♜', ['shaxmat', 'partiya', 'shashka'],
+    ['Shoh qayerga qochadi?', 'Taxtaga ikkita shoh va bitta ruxni qo‘ying. Bolangiz rux va shoh bilan raqib shohini chekkaga haydasin. Har yurishda so‘rang: «U endi qaysi katakka qocha oladi?» Shoh hujum ostida qolsa-yu, qochishga joyi bo‘lmasa, mot. Kuniga bitta mashq yetadi.'],
+    ['Куда убежит король?', 'Поставьте на доску двух королей и одну ладью. Пусть ребёнок ладьёй и королём оттеснит чужого короля к краю. На каждом ходу спрашивайте: «На какую клетку он теперь может уйти?» Король под ударом и уйти некуда — это мат. Одного упражнения в день хватит.'],
+    ['Where can the king go?', 'Put two kings and one rook on the board. With the rook and king, your child pushes the other king to the edge. On every move ask, “Which square can it escape to now?” If the king is attacked and has nowhere to go, it’s checkmate. One exercise a day is enough.']);
+  add('7_8', 7, '🏷️', ['tillar'],
+    ['Uydagi yorliqlar', 'Kichik qog‘ozlarga inglizcha yozing: door, window, table, chair. Bolangiz ularni o‘z joyiga yopishtirsin. Eshikdan o‘tganda «door» deb aytsin. Bir haftadan keyin qog‘ozlarni yig‘ib, aralashtiring. Endi yoddan joyiga qo‘yib chiqadi.'],
+    ['Ярлычки дома', 'Напишите на листочках по-английски: door, window, table, chair. Ребёнок наклеит их на свои места. Проходя через дверь, говорит: «door». Через неделю соберите листочки и перемешайте. Теперь он расставит их по памяти.'],
+    ['Labels around the house', 'Write Uzbek words on small notes: eshik, deraza, stol, stul — door, window, table, chair. Your child sticks them in the right places. Going through the door, they say “eshik”. After a week, collect and mix the notes. Now they put them back from memory.']);
+  add('7_9', 7, '🌙', ['ertak'],
+    ['Uxlashdan oldin besh daqiqa', 'Uxlashdan oldin besh daqiqa navbat bilan o‘qing: bir gap siz, bir gap bolangiz. Qiynalgan so‘zida biroz kuting, keyin yordam bering. Oxirida bitta savol: «Sen uning o‘rnida nima qilarding?» Telefon shu payt boshqa xonada tursin.'],
+    ['Пять минут перед сном', 'Перед сном пять минут читайте по очереди: предложение вы, предложение ребёнок. На трудном слове немного подождите, потом помогите. В конце один вопрос: «А что бы ты сделал на его месте?» Телефон в это время пусть лежит в другой комнате.'],
+    ['Five minutes before bed', 'Before bed, read in turns for five minutes: one sentence you, one sentence your child. Pause at a hard word, then help. Finish with one question: “What would you have done?” Leave the phone in another room for those five minutes.']);
+  add('7_10', 7, '🍃', ['hayvonlar', 'boyash', 'davlatlar'],
+    ['Tabiat daftari', 'Bolangizga bitta daftar bering. Sayrda ko‘rgan uchta narsasini chizsin yoki yozsin: qush, barg, iz. Bittasiga savol qo‘ysin: «Bu qush qishda nima yeydi?» Javobini uyda birga qidiring. Bir oydan keyin daftarni boshidan varaqlab chiqing.'],
+    ['Дневник природы', 'Дайте ребёнку тетрадь. На прогулке пусть нарисует или запишет три вещи: птицу, лист, след. К одной придумает вопрос: «Что эта птица ест зимой?» Дома вместе найдите ответ. Через месяц пролистайте тетрадь с начала.'],
+    ['Nature notebook', 'Give your child a notebook. On a walk they draw or write down three things: a bird, a leaf, a footprint. For one of them they write a question: “What does this bird eat in winter?” Find the answer together at home. After a month, look back from the first page.']);
+
+  Y.key = function (t) { return 'uy_' + t.id; };
+  Y.voice = function (D) { // ovoz matnlari: o'zbekcha D.VOICE ga, ruscha/inglizcha D.VOICE_L ga
+    D.VOICE_L = D.VOICE_L || {}; D.VOICE_L.ru = D.VOICE_L.ru || {}; D.VOICE_L.en = D.VOICE_L.en || {};
+    Y.list.forEach(function (t) { var k = Y.key(t); D.VOICE[k] = t.t.uz; D.VOICE_L.ru[k] = t.t.ru; D.VOICE_L.en[k] = t.t.en; });
+  };
+  root.BBY = Y; if (root.BBD) Y.voice(root.BBD);
+})(typeof window !== 'undefined' ? window : this);
+
+;
+/* Bilim O'yini — «Uyda o'ynaymiz»: ota-onalar bo'limidagi telefonsiz o'yinlar kartasi (matnlar — uyda_matn.js) */
+(function () {
+  'use strict';
+  var BB = window.BB, D = window.BBD, S = BB.S, U = BB.u, Y = window.BBY;
+  var $ = U.$, esc = U.esc, emo = U.emo, XP = 15, playing = '', openAll = false, msg = '';
+  function P(o) { return BB.pick(o); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function dayNo() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+  function game(id) { return D.GAMES.filter(function (g) { return g.id === id; })[0]; }
+  function age() { return S.age || 5; }
+  function ageTxt(a) { return a === 3 ? '3–4' : a === 5 ? '5–6' : '7'; }
+  function st() { var u = S.uy; if (!u || typeof u !== 'object') u = S.uy = {}; if (!u.done) u.done = {}; return u; }
+  function pool() { var a = age(); return Y.list.filter(function (t) { return t.age === a; }); }
+
+  // eng ko'p xato qilinayotgan bo'lim: kamida 6 ta javob bo'lsin va to'g'risi 80% dan past
+  function weak() {
+    var w = null, wa = .8;
+    D.GAMES.forEach(function (g) {
+      var x = S.stats[g.id]; if (!x || x.ok + x.no < 6) return;
+      var a = x.ok / (x.ok + x.no); if (a < wa) { wa = a; w = g.id; }
+    });
+    return w;
+  }
+  // bugungi o'yin: kun davomida o'zgarmaydi; avval qiynalayotgan bo'limiga mosi, keyin navbatdagisi
+  function pickToday() {
+    var u = st(), t = Y.by[u.id];
+    if (t && t.age === age() && u.d === today()) return t;
+    var L = pool(), left = L.filter(function (x) { return !u.done[x.id]; }); if (!left.length) left = L;
+    var w = weak(), m = w ? left.filter(function (x) { return x.g.indexOf(w) >= 0; }) : [];
+    t = m[0] || left[dayNo() % left.length];
+    u.d = today(); u.id = t.id; u.w = m[0] ? w : ''; BB.save();
+    return t;
+  }
+  function canSay(t) { // o'zbekcha — yozilgan ovoz; ruscha/inglizcha — yozilgani yoki telefon ovozi (ikkalasi ham bo'lmasa tugma chiqmaydi)
+    var l = S.lang || 'uz', k = Y.key(t), h = window.BB_HAVE;
+    return l === 'uz' ? BB.hv(k) : !!(h && h[l] && h[l][k]) || BB.Voice.can(l);
+  }
+  function row(t, cur) {
+    var ok = st().done[t.id];
+    return '<button class="uyr' + (cur ? ' on' : '') + '" data-uy="open" data-id="' + t.id + '"><span class="emo">' + t.ic + '</span><b>' + esc(P(t.n)) + '</b>' + (ok ? '<i>' + emo('✅') + '</i>' : '') + '</button>';
+  }
+  function card() {
+    var u = st(), t = pickToday(), L = pool(), n = L.filter(function (x) { return u.done[x.id]; }).length, done = !!u.done[t.id];
+    var g = game(u.w && t.g.indexOf(u.w) >= 0 ? u.w : t.g[0]), say = canSay(t), on = playing === t.id;
+    return '<div class="pcard uyc" id="pUy"><h3>' + emo('🏠') + ' ' + P({ uz: 'Uyda o‘ynaymiz', ru: 'Играем дома', en: 'Let’s play at home' }) + '</h3>' +
+      '<p class="small">' + P({ uz: 'Telefonsiz, besh daqiqalik o‘yin. Uydagi oddiy narsalar yetadi.', ru: 'Игра на пять минут без телефона. Хватит обычных домашних вещей.', en: 'A five-minute game without the phone. Everyday things are enough.' }) + '</p>' +
+      (u.w && t.g.indexOf(u.w) >= 0 ? '<div class="uyw">' + emo('🌱') + '<span>' + P({ uz: '«' + esc(BB.t(g.n)) + '»da biroz mashq kerak. Bu o‘yin aynan shunga yordam beradi.', ru: 'Раздел «' + esc(BB.t(g.n)) + '» стоит потренировать. Эта игра как раз поможет.', en: '“' + esc(BB.t(g.n)) + '” needs a little practice. This game helps with exactly that.' }) + '</span></div>' : '') +
+      '<div class="uyt"><span class="uyi emo">' + t.ic + '</span><div><b>' + esc(P(t.n)) + '</b><small>' + esc(BB.t(g.n)) + ' · ' + ageTxt(t.age) + ' ' + P({ uz: 'yosh', ru: 'лет', en: 'years' }) + '</small></div></div>' +
+      '<p class="uym">' + esc(P(t.t)) + '</p>' +
+      '<div class="uyb">' + (say ? '<button class="btn" data-uy="say">' + emo(on ? '⏹️' : '🔊') + ' ' + (on ? P({ uz: 'To‘xtatish', ru: 'Стоп', en: 'Stop' }) : P({ uz: 'Tinglash', ru: 'Слушать', en: 'Listen' })) + '</button>' : '') +
+      '<button class="btn g" data-uy="next">' + P({ uz: 'Boshqasi', ru: 'Другая', en: 'Another' }) + '</button>' +
+      '<button class="btn v" data-uy="done"' + (done ? ' disabled' : '') + '>' + emo('✅') + ' ' + (done ? P({ uz: 'Bajarildi', ru: 'Сделано', en: 'Done' }) : P({ uz: 'Bajardik', ru: 'Сыграли', en: 'We played' })) + '</button></div>' +
+      '<div class="msg ok" id="uyMsg">' + esc(msg) + '</div>' +
+      '<div class="uyp"><div class="meter"><i style="width:' + Math.round(100 * n / L.length) + '%"></i></div><span>' + n + ' / ' + L.length + '</span></div>' +
+      '<button class="uya" data-uy="all" aria-expanded="' + openAll + '">' + P({ uz: 'Hamma o‘yinlar', ru: 'Все игры', en: 'All games' }) + ' <i>' + (openAll ? '▴' : '▾') + '</i></button>' +
+      (openAll ? '<div class="uyl">' + L.map(function (x) { return row(x, x.id === t.id); }).join('') + '</div>' : '') + '</div>';
+  }
+  function draw() { var c = $('#pUy'); if (c) c.outerHTML = card(); }
+  function stop() { if (playing) { playing = ''; BB.Voice.stop(); } }
+  function say(t) {
+    if (playing === t.id) { stop(); draw(); return; }
+    stop();
+    if (!S.set.voice) { msg = P({ uz: 'Ovoz o‘chiq. Pastdagi sozlamalardan yoqing.', ru: 'Звук выключен. Включите его в настройках ниже.', en: 'Voice is off. Turn it on in the settings below.' }); draw(); return; }
+    playing = t.id; msg = ''; draw();
+    BB.Voice.play(Y.key(t)).then(function () { if (playing === t.id) { playing = ''; draw(); } });
+  }
+  function click(e) {
+    var b = e.target.closest('[data-uy]'); if (!b) return false;
+    var a = b.dataset.uy, u = st(), t = pickToday(), L = pool(), i;
+    if (a !== 'say') BB.Snd.tap();
+    if (a === 'say') say(t);
+    else if (a === 'all') { openAll = !openAll; draw(); }
+    else if (a === 'next' || a === 'open') {
+      stop(); msg = '';
+      if (a === 'open') u.id = b.dataset.id;
+      else { for (i = 1; i <= L.length; i++) { var x = L[(L.indexOf(t) + i) % L.length]; if (!u.done[x.id] || i === L.length) { u.id = x.id; break; } } }
+      u.d = today(); BB.save(); draw();
+      if (a === 'open') { var c = $('#pUy'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    } else if (a === 'done' && !u.done[t.id]) {
+      stop(); u.done[t.id] = Date.now(); BB.addXP(XP); BB.save();
+      msg = P({ uz: 'Barakalla! Bolangizga ' + XP + ' XP qo‘shildi. Ertaga yangi o‘yin.', ru: 'Молодцы! Ребёнку добавлено ' + XP + ' XP. Завтра новая игра.', en: 'Well done! Your child gets ' + XP + ' XP. A new game tomorrow.' });
+      BB.Snd.win(); BB.FX.at && BB.FX.at(b, 30); draw();
+    }
+    return true;
+  }
+
+  var cards0 = BB.parentCards, click0 = BB.parentClick;
+  BB.parentCards = function () { stop(); msg = ''; openAll = false; return card() + cards0(); };
+  BB.parentClick = function (e) { return click(e) || click0(e); };
+  BB.uyda = { pick: pickToday, weak: weak, card: card };
+})();
+
+;
+/* Saytdagi (brauzerdagi) o'yin ilovadagidek ishlashi uchun: to'liq ekran, telefonning «orqaga» tugmasi,
+   bosh ekranga qo'shish, Instagram ichidan Chrome'ga o'tish, mobil internetni tejash.
+   Android ilovasi, Google Play va Windows nusxalarida ishlamaydi. */
+(function () {
+  'use strict';
+  if (window.BB_NATIVE || window.BB_PLAY || window.BB_NO_SW || !/^https?:$/.test(location.protocol)) return;
+  var BB = window.BB, S = BB.S, $ = BB.u.$, emo = BB.u.emo, D = document, N = navigator, ua = N.userAgent || '';
+  function P(o) { return BB.pick(o); }
+  function mm(q) { try { return matchMedia(q).matches; } catch (e) { return false; } }
+  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) || (N.platform === 'MacIntel' && N.maxTouchPoints > 1);
+  var iab = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua) || (android && /; wv\)/.test(ua)); // Instagram yoki boshqa ilova ichidagi brauzer
+  var tg = /tgWebApp/.test(location.hash + location.search);
+  var app = mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)') || N.standalone === true; // bosh ekrandagi belgidan ochilgan
+
+  /* --- to'liq ekran (ilovadagidek, manzil satrisiz) --- */
+  function fsCan() { return android && !app && !iab && !tg && !!D.fullscreenEnabled; }
+  function fsOn() {
+    if (!fsCan() || S.set.fs === false || D.fullscreenElement) return;
+    try { var p = D.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () { }); } catch (e) { }
+  }
+  D.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#ages [data-age],#playBig,#homeGames [data-g]')) fsOn();
+  }, true);
+
+  /* --- telefonning «orqaga» tugmasi: avval o'yindan bosh ekranga, bosh ekranda ikki marta bosilsa — saytdan chiqadi --- */
+  var armed = false, wait = 0;
+  function arm() { if (armed) return; try { history.pushState({ bb: 1 }, ''); armed = true; } catch (e) { } }
+  function toast(t) {
+    var n = $('#wbT'); if (!n) { n = D.createElement('div'); n.id = 'wbT'; n.setAttribute('role', 'status'); D.body.appendChild(n); }
+    n.textContent = t; n.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(function () { n.className = ''; }, 2400);
+  }
+  var show0 = BB.Nav.show;
+  BB.Nav.show = function (id) { show0(id); if (id !== 'splash' && !wait) arm(); if (id === 'game') awake(); banner(); };
+  addEventListener('popstate', function () {
+    if (!armed) return;
+    armed = false;
+    if (BB.back()) { arm(); return; }
+    toast(P({ uz: 'Chiqish uchun yana bir marta orqaga bosing', ru: 'Чтобы выйти, нажмите «Назад» ещё раз', en: 'Press Back again to leave' }));
+    clearTimeout(wait); wait = setTimeout(function () { wait = 0; arm(); }, 2500);
+  });
+
+  /* --- o'yin paytida ekran o'chib qolmasin; yutuqlar brauzerda saqlanib tursin --- */
+  var lock = null;
+  function awake() {
+    try { if (N.wakeLock && !lock && !D.hidden) N.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () { }); } catch (e) { }
+  }
+  D.addEventListener('visibilitychange', function () { if (!D.hidden && BB.Nav.cur === 'game') awake(); });
+  try { if (N.storage && N.storage.persist && !/firefox/i.test(ua)) N.storage.persist().catch(function () { }); } catch (e) { }
+  D.addEventListener('contextmenu', function (e) { if ((android || ios) && !(e.target.closest && e.target.closest('input,textarea,a'))) e.preventDefault(); });
+
+  /* --- birinchi ekrandagi yordamchi tugma --- */
+  function chromeUrl() { return 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname) + ';end'; }
+  function banner() {
+    var o = $('#wbB'); if (o) o.remove();
+    if (BB.Nav.cur !== 'splash' || app || tg) return;
+    var h = '';
+    if (iab && android) h = '<a class="wbb" href="' + chromeUrl() + '">' + emo('🌐') + '<span><b>' + P({ uz: 'Chrome’da ochish', ru: 'Открыть в Chrome', en: 'Open in Chrome' }) + '</b><small>' + P({ uz: 'To‘liq ekranda, ilovadagidek', ru: 'На весь экран, как приложение', en: 'Full screen, like an app' }) + '</small></span></a>';
+    else if (iab && ios) h = '<div class="wbb">' + emo('🧭') + '<span><b>' + P({ uz: 'Safari’da ochsangiz qulayroq', ru: 'Удобнее открыть в Safari', en: 'Better in Safari' }) + '</b><small>' + P({ uz: '··· belgisini bosing, «Brauzerda ochish»', ru: 'Нажмите ··· и «Открыть в браузере»', en: 'Tap ··· and “Open in browser”' }) + '</small></span></div>';
+    else if (BB.inst) h = '<button class="wbb" data-inst>' + emo('📲') + '<span><b>' + P({ uz: 'Bosh ekranga qo‘shish', ru: 'Добавить на экран', en: 'Add to home screen' }) + '</b><small>' + P({ uz: 'Ilovadek bir bosishda ochiladi', ru: 'Открывается как приложение', en: 'Opens in one tap, like an app' }) + '</small></span></button>';
+    if (!h) return;
+    o = D.createElement('div'); o.id = 'wbB'; o.innerHTML = h; $('#s-splash').appendChild(o);
+  }
+  BB.onInst = banner; // brauzer qo'shishga ruxsat berdi yoki qo'shib bo'lindi
+  D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-inst]')) BB.askInst(); });
+  var lang0 = BB.applyLang; if (lang0) BB.applyLang = function () { var r = lang0.apply(BB, arguments); banner(); return r; };
+
+  /* --- internetsiz o'ynash: hamma ovoz faqat so'ralsa yoki bosh ekrandan ochilsa (Wi-Fi'da) yuklanadi --- */
+  var MB = window.BB_OVMB || 50, st = { n: 0, all: 0, run: false };
+  function sw(m) { try { return N.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage(m); }); } catch (e) { } }
+  BB.ovozSoroq = function () { var c = N.connection || {}; return app && !c.saveData && c.type !== 'cellular' ? 'hammasi' : 'ovozlar'; };
+  function offTxt() {
+    if (st.all && st.n >= st.all) return emo('✅') + ' ' + P({ uz: 'Hamma ovoz yuklangan. Internetsiz ham o‘ynasa bo‘ladi.', ru: 'Все звуки загружены. Можно играть без интернета.', en: 'All sounds are saved. You can play offline.' });
+    if (st.run) return P({ uz: 'Yuklanmoqda: ', ru: 'Загрузка: ', en: 'Loading: ' }) + (st.all ? Math.floor(100 * st.n / st.all) : 0) + '%';
+    return P({ uz: 'O‘ynalgan bo‘limlar internetsiz ham ochiladi. Hammasi kerak bo‘lsa, Wi-Fi’da yuklab oling.', ru: 'Разделы, в которые уже играли, работают без интернета. Чтобы сохранить всё, загрузите по Wi-Fi.', en: 'Sections already played work offline. To save everything, download over Wi-Fi.' });
+  }
+  function offDraw() {
+    var t = $('#wbOt'), b = $('#wbOff'), m = $('#wbOm'); if (!t) return;
+    t.innerHTML = offTxt(); var full = st.all && st.n >= st.all;
+    if (b) b.style.display = st.run || full ? 'none' : ''; if (m) { m.style.display = st.run && !full ? '' : 'none'; m.firstChild.style.width = (st.all ? 100 * st.n / st.all : 0) + '%'; }
+  }
+  if ('serviceWorker' in N) N.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.ov) return;
+    st.n = d.ov[0]; st.all = d.ov[1]; if (st.n >= st.all || d.end) st.run = false; else if (d.run) st.run = true; offDraw();
+  });
+  var pc0 = BB.parentCards, pk0 = BB.parentClick;
+  BB.parentCards = function () {
+    setTimeout(function () { sw('holat'); offDraw(); }, 0);
+    return pc0() + '<div class="pcard" id="pWeb"><h3>' + emo('📱') + ' ' + P({ uz: 'Telefonda ilovadagidek', ru: 'На телефоне как приложение', en: 'Like an app on your phone' }) + '</h3>' +
+      (fsCan() ? '<div class="set"><span>' + P({ uz: 'To‘liq ekran', ru: 'Полный экран', en: 'Full screen' }) + '</span><div class="seg" data-set="fs">' + [[true, P({ uz: 'Yoqiq', ru: 'Вкл.', en: 'On' })], [false, P({ uz: 'O‘chiq', ru: 'Выкл.', en: 'Off' })]].map(function (o) { return '<button data-v="' + o[0] + '" class="' + ((S.set.fs !== false) === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div>' : '') +
+      (BB.inst ? '<p class="small">' + P({ uz: 'Belgisi bosh ekranda turadi, bir bosishda ochiladi. APK yuklash shart emas.', ru: 'Значок появится на главном экране. Скачивать APK не нужно.', en: 'An icon appears on your home screen. No APK needed.' }) + '</p><div class="uyb"><button class="btn" data-inst>' + emo('📲') + ' ' + P({ uz: 'Bosh ekranga qo‘shish', ru: 'Добавить на экран', en: 'Add to home screen' }) + '</button></div>'
+        : app ? '' : '<p class="small">' + (ios ? P({ uz: 'Bosh ekranga qo‘shish: Safari’da «Ulashish» tugmasini bosing va «Bosh ekranga qo‘shish»ni tanlang.', ru: 'Чтобы добавить на экран: в Safari нажмите «Поделиться» и выберите «На экран “Домой”».', en: 'To add to the home screen: in Safari tap Share, then “Add to Home Screen”.' })
+          : android ? P({ uz: 'Bosh ekranga qo‘shish: brauzerning ⋮ menyusini oching va «Bosh ekranga qo‘shish»ni tanlang.', ru: 'Чтобы добавить на экран: откройте меню ⋮ браузера и выберите «Добавить на главный экран».', en: 'To add to the home screen: open the browser’s ⋮ menu and choose “Add to Home screen”.' }) : '') + '</p>') +
+      ('serviceWorker' in N ? '<p id="wbOt" style="margin-top:14px"></p><div class="meter" id="wbOm" style="display:none"><i></i></div><div class="uyb"><button class="btn g" id="wbOff" data-off>' + emo('⬇️') + ' ' + P({ uz: 'Yuklab olish (' + MB + ' MB)', ru: 'Загрузить (' + MB + ' МБ)', en: 'Download (' + MB + ' MB)' }) + '</button></div>' : '') + '</div>';
+  };
+  BB.parentClick = function (e) {
+    if (e.target.closest('[data-off]')) { BB.Snd.tap(); st.run = true; offDraw(); sw('hammasi'); return true; }
+    if (e.target.closest('#pWeb [data-v="false"]') && D.fullscreenElement) { try { D.exitFullscreen(); } catch (x) { } }
+    return pk0 ? pk0(e) : false;
+  };
 })();
 
 ;
